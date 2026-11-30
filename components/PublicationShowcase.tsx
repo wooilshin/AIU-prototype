@@ -89,7 +89,7 @@ const SHOWCASES: Showcase[] = [
     },
     covers: [
       {
-        image: '/images/books/MyNameIsNacho.jpg',
+        image: '/images/books/MyNameIsNacho-cover.jpg',
         alt: 'My Name Is Nacho',
         link: 'https://www.amazon.com/My-Name-Nacho-Observation-Intelligence-ebook/dp/B0HPRZ7M6K',
         linkKo: 'https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013743240',
