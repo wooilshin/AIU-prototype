@@ -46,7 +46,7 @@ const SHOWCASES: Showcase[] = [
     },
     covers: [
       {
-        image: '/images/books/Comic1.svg',
+        image: '/images/books/watching-them-humans-cover.png',
         alt: 'Watching Them Humans in the AI Age',
         link: 'https://www.amazon.com/Watching-Them-Humans-Age-Intelligence-ebook/dp/B0GX555DH9/',
         linkKo: 'https://product.kyobobook.co.kr/detail/S000221379295',
