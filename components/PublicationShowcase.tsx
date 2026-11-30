@@ -130,7 +130,7 @@ const SHOWCASES: Showcase[] = [
         link: 'https://www.amazon.com/Animal-Intelligence-History-Forgotten-Animals-ebook/dp/B0HMMJ19CC/',
       },
       {
-        image: '/images/books/Guide.svg',
+        image: '/images/books/guidebook-cover.jpg',
         alt: 'Guidebook to the Animal Intelligence Universe',
         link: 'https://www.amazon.com/gp/product/B0GBQKZHD5',
       },
