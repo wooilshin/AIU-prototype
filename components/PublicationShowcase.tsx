@@ -92,6 +92,7 @@ const SHOWCASES: Showcase[] = [
         image: '/images/books/MyNameIsNacho.jpg',
         alt: 'My Name Is Nacho',
         link: 'https://www.amazon.com/My-Name-Nacho-Observation-Intelligence-ebook/dp/B0HPRZ7M6K',
+        linkKo: 'https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013743240',
       },
     ],
     highlights: [
@@ -127,7 +128,6 @@ const SHOWCASES: Showcase[] = [
         image: '/images/books/History.jpg',
         alt: 'Animal Intelligence History: The Book of Forgotten Animals',
         link: 'https://www.amazon.com/Animal-Intelligence-History-Forgotten-Animals-ebook/dp/B0HMMJ19CC/',
-        linkKo: 'https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013743240',
       },
       {
         image: '/images/books/Guide.svg',
