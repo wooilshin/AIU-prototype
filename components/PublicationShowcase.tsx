@@ -6,6 +6,7 @@ type Localized = { en: string; ko: string; ja: string }
 
 type Cover = {
   image: string
+  imageKo?: string
   alt: string
   link?: string
   linkKo?: string
@@ -50,7 +51,8 @@ const SHOWCASES: Showcase[] = [
     },
     covers: [
       {
-        image: '/images/books/watching-them-humans-cover.png',
+        image: '/images/books/Comic1.svg',
+        imageKo: '/images/books/watching-them-humans-cover.png',
         alt: 'Watching Them Humans in the AI Age',
         link: 'https://www.amazon.com/Watching-Them-Humans-Age-Intelligence-ebook/dp/B0GX555DH9/',
         linkKo: 'https://product.kyobobook.co.kr/detail/S000221379295',
@@ -99,7 +101,8 @@ const SHOWCASES: Showcase[] = [
     },
     covers: [
       {
-        image: '/images/books/MyNameIsNacho-cover.jpg',
+        image: '/images/books/MyNameIsNacho-en.jpg',
+        imageKo: '/images/books/MyNameIsNacho-cover.jpg',
         alt: 'My Name Is Nacho',
         link: 'https://www.amazon.com/My-Name-Nacho-Observation-Intelligence-ebook/dp/B0HPRZ7M6K',
         linkKo: 'https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013743240',
@@ -149,13 +152,15 @@ const SHOWCASES: Showcase[] = [
     },
     covers: [
       {
-        image: '/images/books/history-cover.jpg',
+        image: '/images/books/History-en.jpg',
+        imageKo: '/images/books/history-cover.jpg',
         alt: 'Animal Intelligence History: The Book of Forgotten Animals',
         link: 'https://www.amazon.com/Animal-Intelligence-History-Forgotten-Animals-ebook/dp/B0HMMJ19CC/',
         linkKo: 'https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000012624282',
       },
       {
-        image: '/images/books/guidebook-cover.jpg',
+        image: '/images/books/Guide.svg',
+        imageKo: '/images/books/guidebook-cover.jpg',
         alt: 'Guidebook to the Animal Intelligence Universe',
         link: 'https://www.amazon.com/gp/product/B0GBQKZHD5',
         linkKo: 'https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000011954020',
@@ -210,10 +215,11 @@ export default function PublicationShowcase() {
                     : language === 'ko' && cover.linkKo
                       ? cover.linkKo
                       : cover.link
+                  const src = language === 'ko' && cover.imageKo ? cover.imageKo : cover.image
                   const coverBody = (
                     <>
                       <span className="pub-cover-frame">
-                        <img src={cover.image} alt={cover.alt} className="pub-cover-image" />
+                        <img src={src} alt={cover.alt} className="pub-cover-image" />
                       </span>
                       <span className={note ? 'pub-cover-note' : 'pub-cover-cta'}>
                         {note || clickToBuy}
