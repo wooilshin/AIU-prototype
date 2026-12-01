@@ -627,10 +627,10 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .lang-menu-list {
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    z-index: 40;
+    position: fixed;
+    top: 76px;
+    right: 28px;
+    z-index: 1100;
     min-width: 148px;
     margin: 0;
     padding: 6px 0;
