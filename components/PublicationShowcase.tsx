@@ -133,6 +133,7 @@ const SHOWCASES: Showcase[] = [
         image: '/images/books/guidebook-cover.jpg',
         alt: 'Guidebook to the Animal Intelligence Universe',
         link: 'https://www.amazon.com/gp/product/B0GBQKZHD5',
+        linkKo: 'https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000011954020',
       },
     ],
     highlights: [
