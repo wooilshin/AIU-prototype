@@ -57,6 +57,16 @@ const SHOWCASES: Showcase[] = [
         link: 'https://www.amazon.com/Watching-Them-Humans-Age-Intelligence-ebook/dp/B0GX555DH9/',
         linkKo: 'https://product.kyobobook.co.kr/detail/S000221379295',
       },
+      {
+        image: '/images/books/watching-them-humans-2-en.png',
+        imageKo: '/images/books/watching-them-humans-2-ko.png',
+        alt: 'Watching Them Humans in the AI Age 2',
+        note: {
+          en: 'coming soon',
+          ko: '12월 발간 예정',
+          ja: '12月刊行予定',
+        },
+      },
     ],
     highlights: [
       {
