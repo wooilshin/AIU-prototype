@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react'
-import { applyDocumentLanguage, detectLanguageFromHostname, type Language } from '@/lib/language'
+import { applyDocumentLanguage, type Language } from '@/lib/language'
 
 interface LanguageContextType {
   language: Language
@@ -18,14 +18,12 @@ export function LanguageProvider({
   initialLanguage?: Language
 }) {
   const [language, setLanguage] = useState<Language>(
-    () => initialLanguage ?? detectLanguageFromHostname()
+    () => initialLanguage ?? 'en'
   )
 
   useEffect(() => {
-    const nextLanguage = detectLanguageFromHostname()
-    setLanguage(nextLanguage)
-    applyDocumentLanguage(nextLanguage)
-  }, [initialLanguage])
+    applyDocumentLanguage(language)
+  }, [language])
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage }}>

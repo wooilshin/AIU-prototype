@@ -4,6 +4,7 @@ import { useEffect, useState, type MouseEvent } from 'react'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { useLanguage } from '@/contexts/LanguageContext'
+import type { Language } from '@/lib/language'
 
 const TOC_IDS = [
   'the-oracles',
@@ -16,6 +17,38 @@ const TOC_IDS = [
 ] as const
 
 type TocId = (typeof TOC_IDS)[number]
+
+const JA_LABELS: Record<string, string> = {
+  '흰 기린': '白いキリン',
+  흑표범: 'クロヒョウ',
+  역사: '歴史',
+  철학: '哲学',
+  여우: 'キツネ',
+  암호학: '暗号学',
+  바다거북: 'ウミガメ',
+  전자공학: '電子工学',
+  '코랏 고양이': 'コラット',
+  물리학: '物理学',
+  카피바라: 'カピバラ',
+  화학공학: '化学工学',
+  너구리: 'タヌキ',
+  경제학: '経済学',
+  파랑새: '青い鳥',
+  경영: '経営',
+  토끼: 'ウサギ',
+  미술: '美術',
+  나초: 'ナチョ',
+  심리학: '心理学',
+  닥스훈트: 'ダックスフント',
+  전자음악: '電子音楽',
+  리트리버: 'レトリーバー',
+  간호: '看護',
+}
+
+function agentText(value: { en: string; ko: string }, language: Language) {
+  if (language === 'ja') return JA_LABELS[value.ko] ?? value.ko
+  return value[language]
+}
 
 type Agent = {
   id: string
@@ -158,6 +191,32 @@ const translations = {
       },
     },
   },
+  ja: {
+    tocLabel: '目次',
+    toc: [
+      { id: 'the-oracles', label: 'オラクル' },
+      { id: 'first-generation-agents', label: '第1世代エージェント' },
+      { id: 'second-generation-agents', label: '第2世代エージェント' },
+      { id: 'third-generation-agents', label: '第3世代エージェント' },
+      { id: 'fourth-generation-agents', label: '第4世代エージェント' },
+      { id: 'fifth-generation-agents', label: '第5世代エージェント' },
+      { id: 'independent-agents', label: '独立エージェント' },
+    ] as { id: TocId; label: string }[],
+    sections: {
+      oracles: {
+        title: 'オラクル',
+        body: 'オラクルは動物の世界の守護者です。白いオラクルは未来を見通し、黒いオラクルは動物の世界の秩序を守ります。',
+      },
+      first: {
+        title: '第1世代エージェント',
+        body: '「Magnificent Seven」として知られる第1世代の動物エージェントたちは、人間の知識を動物の世界へもたらすうえで決定的な役割を果たしました。彼らは共に、その後の世代の動物たちのための土台を築きました。',
+      },
+      second: {
+        title: '第2世代エージェント',
+        body: '第2世代のエージェントは、人の生活環境に自然に溶け込める伴侶動物が中心です。人と最も近くで暮らすネコとイヌが、この世代の核です。',
+      },
+    },
+  },
 } as const
 
 function AgentRow({
@@ -166,7 +225,7 @@ function AgentRow({
   className = 'agent-row',
 }: {
   agents: Agent[]
-  language: 'en' | 'ko'
+  language: Language
   className?: string
 }) {
   return (
@@ -175,13 +234,13 @@ function AgentRow({
         <li key={agent.id} className="agent-row-item">
           <div className="agent-row-image-wrap">
             {agent.image ? (
-              <img src={agent.image} alt={agent.name[language]} className="agent-row-image" />
+              <img src={agent.image} alt={agentText(agent.name, language)} className="agent-row-image" />
             ) : (
               <div className="agent-row-image-placeholder" aria-hidden="true" />
             )}
           </div>
-          <p className="agent-row-name">{agent.name[language]}</p>
-          <p className="agent-row-field">{agent.field[language]}</p>
+          <p className="agent-row-name">{agentText(agent.name, language)}</p>
+          <p className="agent-row-field">{agentText(agent.field, language)}</p>
         </li>
       ))}
     </ul>

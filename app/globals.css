@@ -622,6 +622,41 @@ h1, h2, h3, h4, h5, h6 {
     color: #4a90e2;
 }
 
+.lang-menu {
+    position: relative;
+}
+
+.lang-menu-list {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 40;
+    min-width: 148px;
+    margin: 0;
+    padding: 6px 0;
+    background: #fff;
+    border: 1px solid #e6e6e6;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.lang-menu-list button {
+    display: block;
+    width: 100%;
+    padding: 10px 16px;
+    border: 0;
+    background: transparent;
+    color: #333;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.lang-menu-list button:hover,
+.lang-menu-list button.is-current {
+    color: #4a90e2;
+}
+
 .search-btn.disabled {
     opacity: 0.5;
     cursor: not-allowed;

@@ -28,6 +28,15 @@ const translations = {
     agentsBody:
       '제1세대로부터 제5세대에 이르는 다양한 동물 요원들을 만나보세요.',
   },
+  ja: {
+    title: '動物知能',
+    paragraphs: [
+      '動物知能は、人間の世界を観察するために派遣された秘密の動物エージェントたちの物語です。',
+    ],
+    agentsTitle: '動物エージェント紹介',
+    clickHint: '← クリックして見る',
+    agentsBody: '第1世代から第5世代までの、さまざまな動物エージェントに会ってみましょう。',
+  },
 }
 
 export default function Home() {

@@ -65,8 +65,18 @@ export default function NewsUpdateSection({ compact = false }: { compact?: boole
     setAiuData(null)
     setStartIndex(0)
 
-    const studentBFile = language === 'ko' ? '/data/newsupdate.ko.json' : '/data/newsupdate.json'
-    const aiuFile = language === 'ko' ? '/data/aiu-news.ko.json' : '/data/aiu-news.json'
+    const studentBFile =
+      language === 'ko'
+        ? '/data/newsupdate.ko.json'
+        : language === 'ja'
+          ? '/data/newsupdate.ja.json'
+          : '/data/newsupdate.json'
+    const aiuFile =
+      language === 'ko'
+        ? '/data/aiu-news.ko.json'
+        : language === 'ja'
+          ? '/data/aiu-news.ja.json'
+          : '/data/aiu-news.json'
 
     Promise.all([
       fetch(studentBFile).then((res) => {
@@ -118,13 +128,15 @@ export default function NewsUpdateSection({ compact = false }: { compact?: boole
             <div className="newsupdate-left">
               <div className="newsupdate-header">
                 <h2>
-                  {language === 'ko' ? (
-                    <span className="newsupdate-header-brand">스튜던트 비 뉴스</span>
-                  ) : (
+                  {language === 'en' ? (
                     <>
                       <span className="newsupdate-header-brand">Student B</span>
                       <span className="newsupdate-header-rest">News</span>
                     </>
+                  ) : (
+                    <span className="newsupdate-header-brand">
+                      {language === 'ja' ? 'スチューデント・ビー ニュース' : '스튜던트 비 뉴스'}
+                    </span>
                   )}
                 </h2>
                 {showDesktopArrows && (
@@ -132,7 +144,7 @@ export default function NewsUpdateSection({ compact = false }: { compact?: boole
                     <button
                       type="button"
                       className="newsupdate-nav-btn"
-                      aria-label={language === 'ko' ? '이전 뉴스' : 'Previous news'}
+                      aria-label={language === 'ko' ? '이전 뉴스' : language === 'ja' ? '前のニュース' : 'Previous news'}
                       disabled={startIndex === 0}
                       onClick={() => setStartIndex((prev) => Math.max(0, prev - 1))}
                     >
@@ -141,7 +153,7 @@ export default function NewsUpdateSection({ compact = false }: { compact?: boole
                     <button
                       type="button"
                       className="newsupdate-nav-btn"
-                      aria-label={language === 'ko' ? '다음 뉴스' : 'Next news'}
+                      aria-label={language === 'ko' ? '다음 뉴스' : language === 'ja' ? '次のニュース' : 'Next news'}
                       disabled={startIndex >= maxStart}
                       onClick={() => setStartIndex((prev) => Math.min(maxStart, prev + 1))}
                     >
@@ -176,17 +188,19 @@ export default function NewsUpdateSection({ compact = false }: { compact?: boole
           <aside
             className="newsupdate-right"
             id="aiu-news"
-            aria-label={language === 'ko' ? '동물지능 뉴스' : 'AIU News'}
+            aria-label={language === 'ko' ? '동물지능 뉴스' : language === 'ja' ? '動物知能ニュース' : 'AIU News'}
           >
             <div className="aiu-news-header">
               <h2 className="aiu-news-title">
-                {language === 'ko' ? (
-                  <span className="aiu-news-line1">동물 요원 보고서</span>
-                ) : (
+                {language === 'en' ? (
                   <>
                     <span className="aiu-news-line1">AIU</span>
                     <span className="aiu-news-line2-text">Agent Reports</span>
                   </>
+                ) : (
+                  <span className="aiu-news-line1">
+                    {language === 'ja' ? '動物エージェント報告' : '동물 요원 보고서'}
+                  </span>
                 )}
               </h2>
               <div className="aiu-news-follow-group">
@@ -226,7 +240,9 @@ export default function NewsUpdateSection({ compact = false }: { compact?: boole
                 {aiuData?.blurb ||
                   (language === 'ko'
                     ? '요원들이 전하는 인간 세상 소식'
-                    : 'Human-world news delivered by our agents')}
+                    : language === 'ja'
+                      ? 'エージェントが伝える人間世界の知らせ'
+                      : 'Human-world news delivered by our agents')}
               </p>
 
               {hasAiuArticles ? (
@@ -257,7 +273,7 @@ export default function NewsUpdateSection({ compact = false }: { compact?: boole
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
                           >
-                            {language === 'ko' ? '기사 보기 →' : 'See news →'}
+                            {language === 'ko' ? '기사 보기 →' : language === 'ja' ? '記事を見る →' : 'See news →'}
                           </a>
                         )}
                       </div>

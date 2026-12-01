@@ -31,6 +31,20 @@ const translations = {
     sendMessage: '메시지 보내기',
     networkError: '네트워크 오류입니다. 연결을 확인하고 다시 시도해주세요.',
     error: '메시지 전송 중 오류가 발생했습니다. 나중에 다시 시도하거나 sns@student-b.com으로 직접 연락주세요.'
+  },
+  ja: {
+    formTitle: 'メッセージを送る',
+    name: '名前',
+    email: 'メール',
+    subject: '件名',
+    message: 'メッセージ',
+    selectSubject: '件名を選択してください',
+    general: '一般のお問い合わせ',
+    business: 'ビジネスのお問い合わせ',
+    sending: '送信中...',
+    sendMessage: 'メッセージを送る',
+    networkError: 'ネットワークエラーです。接続を確認して、もう一度お試しください。',
+    error: 'メッセージの送信中にエラーが発生しました。しばらくしてからもう一度お試しいただくか、sns@student-b.com まで直接ご連絡ください。'
   }
 }
 

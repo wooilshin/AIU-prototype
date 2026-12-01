@@ -4,9 +4,10 @@ import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { useLanguage } from '@/contexts/LanguageContext'
+import type { Language } from '@/lib/language'
 
 const translations: Record<
-  'en' | 'ko',
+  Language,
   {
     title: string
     deviceImageAlt: string
@@ -72,6 +73,32 @@ const translations: Record<
     noteTitle: 'AI 사용에 대하여',
     noteBody: [
       '스튜던트 비는 창작의 주체성과 의도를 지키기 위해 원작 제작에 AI를 사용하지 않습니다. 저희 테크랩이 AI를 활용해 애니메이션과 게임 제작을 기획하고 있지만, 원작 스토리와 만화 그림은 직접 제작하고 있습니다. 이는 동물지능 출판물에서 다루는 기본 철학, 즉 ’무엇을 AI에 맡기고, 무엇을 인간의 영역으로 남길 것인가‘에 대한 고민과도 맞닿아 있습니다.',
+    ],
+    nftTitle: 'Animal Intelligence NFTs',
+    nftHint: '← View Collection on OpenSea',
+    nftBody:
+      'The inaugural digital collectibles of the Animal Intelligence Universe, created as tokens of remembrance.',
+  },
+  ja: {
+    title: 'テックラボ',
+    deviceImageAlt:
+      'メモを取り、サーバーに線をつなぎ、VRで回路基板を設計するカメのエージェントのイラスト',
+    techLabBody:
+      'スチューデント・ビー テックラボは、AI時代に私たちが新たに学ぶべき知識と、新しいコンテンツの可能性を探ります。',
+    knowledgeNoteTitle: '知識ノート',
+    knowledgeNoteBody:
+      '未来の教科書は、どのような姿であるべきでしょうか。スチューデント・ビー テックラボが現在企画している五つの知識ノートの中心テーマと、その哲学を紹介します。',
+    bridgeImageAlt:
+      'コードを書き、本を読み、絵を描くスチューデント・ビーのキャラクターイラスト',
+    postsTitle: 'Tech ポスト',
+    postsBody:
+      '動物知能の世界を新しいデジタルコンテンツへ広げていく過程を記録します。ゲームエンジンの実験、アニメーション素材の制作パイプライン、AIによる対話システムなど、現在企画中のさまざまなアイデアの記録を共有します。',
+    postsImageAlt:
+      'マイク、スピーカー、通信モジュール、バッテリー、NFCタグ、充電ポートが示されたカメの装置の断面図',
+    clickHint: '← クリックして見る',
+    noteTitle: 'AIの使用について',
+    noteBody: [
+      'スチューデント・ビーは、創作の主体性と意図を守るため、原作制作にAIを使いません。テックラボではAIを活用してアニメーションとゲーム制作を企画していますが、原作の物語と漫画の絵は自分たちで制作しています。これは、動物知能の出版物が扱う基本の哲学、すなわち「何をAIに任せ、何を人間の領域として残すのか」という問いにも通じます。',
     ],
     nftTitle: 'Animal Intelligence NFTs',
     nftHint: '← View Collection on OpenSea',

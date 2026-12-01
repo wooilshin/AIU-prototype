@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { useLanguage } from '@/contexts/LanguageContext'
+import type { Language } from '@/lib/language'
 
 interface LabAnimal {
   id: string
@@ -52,8 +53,8 @@ const LIST_COLORS = [
   '#c93a7a',
 ]
 
-function slugLabel(animal: LabAnimal, language: 'en' | 'ko') {
-  if (language === 'ko') return animal.nameKo
+function slugLabel(animal: LabAnimal, language: Language) {
+  if (language === 'ko' || language === 'ja') return animal.nameKo
   return animal.name.toLowerCase()
 }
 

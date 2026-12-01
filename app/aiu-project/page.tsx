@@ -68,6 +68,34 @@ Wooil studied Computer Science at the University of Pennsylvania. He develops AI
       charactersAlt:
         'Animal Intelligence 주요 캐릭터: Red Fox, Blue Bird, Green Sea Turtle, Capybara, Beaglier, Bunny, Raccoon, White Giraffe, Korat Cat, Barbary Lion, Squirrel, Black Panther',
     },
+    ja: {
+      staffTitle: 'スチューデント・ビー チーム',
+      ceoTitle: '創作チーム',
+      ceoDesc: `スチューデント・ビーの創作チームは、政策学と人工知能を専攻した文章の作家と、デザインと言語教育学を専攻した絵の作家、二人のきょうだいが率いています。今の時代に必要なのは、未来と人間らしさを語る新しいストーリーテリングだと信じ、動物知能シリーズを作ることに専念しています。`,
+      techLabTitle: 'テックラボ',
+      techLabDesc: `スチューデント・ビー テックラボは、動物知能「知識ノート」の制作を準備しています。電気工学博士のJosephとコンピュータ工学修士のWillが、動物知能の物語をもとに新しいデジタルコンテンツを企画しています。`,
+      bizTitle: 'ビジネスチーム',
+      bizDesc:
+        'JinはノースウェスタンでMBAを取得し、IP企画を担当しています。Guineaは出版と広報を担当しています。',
+      advisorTitle: '顧問',
+      advisorDesc:
+        'スチューデント・ビーのIP事業全般についての助言は、ハナ特許法人の顧問であるシン・チャンジュン弁理士が担っています。',
+      studentBTitle: 'スチューデント・ビーについて',
+      studentBDesc:
+        'スチューデントは、『動物知能（Animal Intelligence）』という一つの世界観のもと、漫画、小説、知識ノート、アニメーションなど多様なコンテンツを作る出版社であり、IPスタジオです。AI時代を生きる人々に、新しい楽しさと意味を伝える「21世紀の新しい寓話」を創作することを目標としています。',
+      whatWeMakeTitle: 'スチューデント・ビーが作るもの',
+      bookStoryTitle: '小説（私の名前はシリーズ）',
+      bookStoryDesc:
+        '人間の知識を学ぶために人間の世界へ派遣された動物エージェントたちの物語と冒険、成長を描いた小説シリーズです。それぞれの動物の物語を通して、AI時代の人間と社会を比喩的に描きます。',
+      bookKnowledgeTitle: '知識書（知識ノートシリーズ）',
+      bookKnowledgeDesc:
+        '動物知能シリーズとあわせて読める、短い教育用の知識書シリーズです。動物エージェントたちが人間から学んだ知識を整理すると同時に、AI時代の新しい教科書と学びはどのような姿であるべきかを想像する、Student Bの実験でもあります。',
+      comicsTitle: '漫画（世界観察記シリーズ）',
+      comicsDesc:
+        '動物知能のキャラクターたちの視線を通してAI時代の人間の暮らしと社会を観察し、その中の矛盾と変化を風刺とユーモアで描いた漫画シリーズです。',
+      charactersAlt:
+        'Animal Intelligence の主なキャラクター: Red Fox, Blue Bird, Green Sea Turtle, Capybara, Beaglier, Bunny, Raccoon, White Giraffe, Korat Cat, Barbary Lion, Squirrel, Black Panther',
+    },
   }
 
   const t = translations[language]
@@ -104,7 +132,7 @@ Wooil studied Computer Science at the University of Pennsylvania. He develops AI
   const staffSection = (
     <div className="about-section about-staff">
       <h2>{t.staffTitle}</h2>
-      {language === 'ko' &&
+      {language !== 'en' &&
         t.studentBDesc.split('\n\n').map(
           (paragraph, index) =>
             paragraph.trim() && <p key={`staff-intro-${index}`}>{paragraph.trim()}</p>
@@ -128,7 +156,7 @@ Wooil studied Computer Science at the University of Pennsylvania. He develops AI
         <p className="staff-contact-email">techlab [at] student-b.com</p>
       </div>
 
-      {language !== 'ko' && (
+      {language === 'en' && (
       <div className="staff-role">
         <h3>{t.bizTitle}</h3>
         <p>{t.bizDesc}</p>
@@ -167,7 +195,7 @@ Wooil studied Computer Science at the University of Pennsylvania. He develops AI
           </div>
 
           <div className="container about-prose">
-            {language !== 'ko' && (
+            {language === 'en' && (
             <div className="about-section about-student-b">
               <h2>{t.studentBTitle}</h2>
               {t.studentBDesc.split('\n\n').map(
@@ -177,7 +205,7 @@ Wooil studied Computer Science at the University of Pennsylvania. He develops AI
             </div>
             )}
 
-            {language === 'ko' ? (
+            {language !== 'en' ? (
               <>
                 {staffSection}
                 {whatWeMakeSection}

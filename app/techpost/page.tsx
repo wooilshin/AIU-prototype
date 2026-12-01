@@ -295,7 +295,7 @@ const translations = {
 
 export default function TechPostPage() {
   const { language } = useLanguage()
-  const t = translations[language]
+  const t = translations[language === 'ja' ? 'ko' : language]
   const [activeId, setActiveId] = useState<TocId>(TOC_IDS[0])
 
   useEffect(() => {

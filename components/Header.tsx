@@ -4,13 +4,13 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState, useEffect } from 'react'
 import { useLanguage } from '@/contexts/LanguageContext'
-import { isKoreanHostname } from '@/lib/language'
+import { isKoreanHostname, writeLanguageCookie, type Language } from '@/lib/language'
 
 export default function Header() {
-  const { language } = useLanguage()
+  const { language, setLanguage } = useLanguage()
   const router = useRouter()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const isEnglishDomain = language === 'en'
+  const [isLanguageMenuOpen, setIsLanguageMenuOpen] = useState(false)
 
   const translations = {
     en: {
@@ -28,6 +28,14 @@ export default function Header() {
       creativeTechLab: '테크랩',
       store: '스토어',
       newsletter: '뉴스레터',
+    },
+    ja: {
+      home: 'ホーム',
+      books: '出版物',
+      aiuProject: '紹介',
+      creativeTechLab: 'テックラボ',
+      store: 'ストア',
+      newsletter: 'ニュースレター',
     },
   }
 
@@ -60,14 +68,38 @@ export default function Header() {
     router.push('/#newsletter')
   }
 
-  const handleLanguageSwitch = () => {
-    if (typeof window !== 'undefined' && isKoreanHostname(window.location.hostname)) {
-      const currentPath = window.location.pathname
-      const currentSearch = window.location.search
-      const currentHash = window.location.hash
-      const newUrl = `https://www.student-b.com${currentPath}${currentSearch}${currentHash}`
-      window.location.href = newUrl
+  const handleLanguageChoice = (next: Language) => {
+    setIsLanguageMenuOpen(false)
+    const url = new URL(window.location.href)
+    url.searchParams.delete('lang')
+    const path = `${url.pathname}${url.search}${url.hash}`
+    const onKoreanHost = isKoreanHostname(window.location.hostname)
+
+    if (next === 'en') {
+      writeLanguageCookie('en')
+      window.location.href = `https://www.student-b.com${path}`
+      return
     }
+
+    if (next === 'ko') {
+      writeLanguageCookie('ko')
+      if (onKoreanHost) {
+        setLanguage('ko')
+        window.history.replaceState(null, '', path)
+        return
+      }
+      window.location.href = `https://www.student-b.co.kr${path}`
+      return
+    }
+
+    writeLanguageCookie('ja')
+    if (onKoreanHost) {
+      setLanguage('ja')
+      window.history.replaceState(null, '', path)
+      return
+    }
+    const joiner = url.search ? '&' : '?'
+    window.location.href = `https://www.student-b.co.kr${url.pathname}${url.search}${joiner}lang=ja${url.hash}`
   }
 
   return (
@@ -90,21 +122,38 @@ export default function Header() {
             <button className="newsletter-btn" onClick={handleNewsletterClick}>
               {t.newsletter}
             </button>
-            <button
-              className={`search-btn ${isEnglishDomain ? 'disabled' : ''}`}
-              onClick={handleLanguageSwitch}
-              disabled={isEnglishDomain}
-              aria-label="Switch language"
-              title={
-                isEnglishDomain
-                  ? ''
-                  : language === 'ko'
-                    ? 'Switch to English'
-                    : 'Switch to Korean'
-              }
-            >
-              <i className="fas fa-globe"></i>
-            </button>
+            <div className="lang-menu">
+              <button
+                className="search-btn"
+                onClick={() => setIsLanguageMenuOpen((open) => !open)}
+                aria-label="Choose language"
+                aria-expanded={isLanguageMenuOpen}
+              >
+                <i className="fas fa-globe"></i>
+              </button>
+              {isLanguageMenuOpen && (
+                <div className="lang-menu-list" role="menu">
+                  {(
+                    [
+                      ['ko', '한국어'],
+                      ['en', 'English'],
+                      ['ja', '日本語'],
+                    ] as const
+                  ).map(([code, label]) => (
+                    <button
+                      key={code}
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked={language === code}
+                      className={language === code ? 'is-current' : undefined}
+                      onClick={() => handleLanguageChoice(code)}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
             <button
               className="mobile-menu-toggle"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}

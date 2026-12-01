@@ -33,6 +33,15 @@ export default function NewsletterForm({ variant = 'page' }: NewsletterFormProps
       error: '구독 처리 중 오류가 발생했습니다. 나중에 다시 시도해주세요.',
       networkError: '네트워크 오류입니다. 연결을 확인하고 다시 시도해주세요.',
     },
+    ja: {
+      name: '名前',
+      email: 'メール',
+      blurb: 'AIUの最新情報をお受け取りください。',
+      processing: '処理中...',
+      signUp: '登録する',
+      error: '登録の処理中にエラーが発生しました。しばらくしてからもう一度お試しください。',
+      networkError: 'ネットワークエラーです。接続を確認して、もう一度お試しください。',
+    },
   }
 
   const t = translations[language]

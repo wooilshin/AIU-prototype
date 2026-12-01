@@ -23,6 +23,14 @@ export default function Footer() {
       copyright:
         'Copyright © 2026 Student B. All rights reserved. Student B® 및 관련 로고는 Student B의 등록상표입니다.',
     },
+    ja: {
+      brandTitle: 'スチューデント・ビー',
+      newsletterLabel: 'ニュースレター登録',
+      businessTeam: 'ビジネスのお問い合わせ',
+      techLab: 'テックラボ',
+      copyright:
+        'Copyright © 2026 Student B. All rights reserved. Student B® および関連ロゴは Student B の登録商標です。',
+    },
   }
 
   const t = translations[language]
