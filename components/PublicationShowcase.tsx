@@ -128,6 +128,7 @@ const SHOWCASES: Showcase[] = [
         image: '/images/books/History.jpg',
         alt: 'Animal Intelligence History: The Book of Forgotten Animals',
         link: 'https://www.amazon.com/Animal-Intelligence-History-Forgotten-Animals-ebook/dp/B0HMMJ19CC/',
+        linkKo: 'https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000012624282',
       },
       {
         image: '/images/books/guidebook-cover.jpg',
