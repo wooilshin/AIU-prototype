@@ -63,7 +63,7 @@ const SHOWCASES: Showcase[] = [
         alt: 'Watching Them Humans in the AI Age 2',
         note: {
           en: 'Coming in December',
-          ko: '12월 발간 예정',
+          ko: '12월 출간 예정',
           ja: '12月刊行予定',
         },
       },
