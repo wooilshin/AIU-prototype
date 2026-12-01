@@ -62,7 +62,7 @@ const SHOWCASES: Showcase[] = [
         imageKo: '/images/books/watching-them-humans-2-ko.png',
         alt: 'Watching Them Humans in the AI Age 2',
         note: {
-          en: 'coming soon',
+          en: 'Coming in December',
           ko: '12월 발간 예정',
           ja: '12月刊行予定',
         },
