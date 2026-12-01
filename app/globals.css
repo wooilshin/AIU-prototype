@@ -4628,6 +4628,22 @@ html:is(.site-en, .site-ko) .pub-title {
     text-decoration: underline;
 }
 
+.pub-cover-note {
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    text-align: center;
+}
+
+.pub-cover--soon {
+    cursor: default;
+}
+
+.pub-cover--soon:hover .pub-cover-frame {
+    transform: none;
+}
+
 html:is(.site-en, .site-ko) .pub-headline {
     margin: 8px 0 16px;
     font-size: 26px;

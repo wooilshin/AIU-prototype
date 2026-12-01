@@ -7,8 +7,9 @@ type Localized = { en: string; ko: string; ja: string }
 type Cover = {
   image: string
   alt: string
-  link: string
+  link?: string
   linkKo?: string
+  note?: Localized
 }
 
 type Highlight = {
@@ -103,6 +104,15 @@ const SHOWCASES: Showcase[] = [
         link: 'https://www.amazon.com/My-Name-Nacho-Observation-Intelligence-ebook/dp/B0HPRZ7M6K',
         linkKo: 'https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013743240',
       },
+      {
+        image: '/images/books/MyNameIsHalo-cover.jpg',
+        alt: 'My Name Is Halo',
+        note: {
+          en: 'Coming in December',
+          ko: '12월 출간 예정',
+          ja: '12月刊行予定',
+        },
+      },
     ],
     highlights: [
       {
@@ -139,7 +149,7 @@ const SHOWCASES: Showcase[] = [
     },
     covers: [
       {
-        image: '/images/books/History.jpg',
+        image: '/images/books/history-cover.jpg',
         alt: 'Animal Intelligence History: The Book of Forgotten Animals',
         link: 'https://www.amazon.com/Animal-Intelligence-History-Forgotten-Animals-ebook/dp/B0HMMJ19CC/',
         linkKo: 'https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000012624282',
@@ -193,20 +203,42 @@ export default function PublicationShowcase() {
 
             <div className="pub-grid">
               <div className="pub-covers">
-                {item.covers.map((cover) => (
-                  <a
-                    key={cover.image}
-                    className="pub-cover"
-                    href={language === 'ko' && cover.linkKo ? cover.linkKo : cover.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span className="pub-cover-frame">
-                      <img src={cover.image} alt={cover.alt} className="pub-cover-image" />
-                    </span>
-                    <span className="pub-cover-cta">{clickToBuy}</span>
-                  </a>
-                ))}
+                {item.covers.map((cover) => {
+                  const note = cover.note?.[language]
+                  const href = note
+                    ? undefined
+                    : language === 'ko' && cover.linkKo
+                      ? cover.linkKo
+                      : cover.link
+                  const coverBody = (
+                    <>
+                      <span className="pub-cover-frame">
+                        <img src={cover.image} alt={cover.alt} className="pub-cover-image" />
+                      </span>
+                      <span className={note ? 'pub-cover-note' : 'pub-cover-cta'}>
+                        {note || clickToBuy}
+                      </span>
+                    </>
+                  )
+                  if (!href) {
+                    return (
+                      <div key={cover.image} className="pub-cover pub-cover--soon">
+                        {coverBody}
+                      </div>
+                    )
+                  }
+                  return (
+                    <a
+                      key={cover.image}
+                      className="pub-cover"
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {coverBody}
+                    </a>
+                  )
+                })}
               </div>
 
               <div className="pub-copy">
