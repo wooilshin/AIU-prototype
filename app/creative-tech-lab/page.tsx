@@ -31,10 +31,10 @@ const translations: Record<
     deviceImageAlt:
       'Illustration of the turtle agent taking notes, wiring a server, and designing a circuit board in VR',
     techLabBody:
-      'Creative Tech Lab is currently developing content for Knowledge Note, Student B’s attempt to explore what our textbooks might look like in the future. We also plan to share our journey—and the technologies behind it—as we transform the AIU universe into a large-scale, interactive edutainment world.',
+      'Animal Intelligence fables and comics explore the uncertainties of our times through metaphor, humor, and satire. But we wanted to go further. At Student B Tech Lab, we explore what we need to learn in the age of AI and how we can pass that knowledge on to the next generation.',
     knowledgeNoteTitle: 'Knowledge Note',
     knowledgeNoteBody:
-      'Explore the key topics and philosophy behind Knowledge Notes, a new series currently being developed by our Creative Tech Lab.',
+      'Creative Tech Lab is currently developing content for Knowledge Note, Student B’s attempt to explore what our textbooks might look like in the future.',
     bridgeImageAlt:
       'Illustration of Student B characters coding, reading, and drawing',
     postsTitle: 'AIU Tech Posts',
