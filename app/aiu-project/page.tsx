@@ -18,22 +18,22 @@ She studied design and art at the undergraduate level before pursuing applied li
       techLabTitle: 'Creative Tech Lab',
       techLabDesc: `Joseph holds a Ph.D. in Electrical Engineering from the University of Maryland. He develops safe and playful interactive character systems.
 
-Wooil studied Computer Science at the University of Pennsylvania. He develops AI-powered character games at Student B's Tech Lab.`,
+Wooil studied public policy at Harvard and computer science at the University of Pennsylvania. He develops AI-powered character-based games at Student B’s Tech Lab.`,
       bizTitle: 'Biz Team',
       bizDesc: `Jin holds an MBA from Northwestern and works on IP planning. Guinea handles publishing and publicity.`,
       advisorTitle: 'Advisor',
       advisorDesc:
-        'Chang Joon Shin is a Senior Advisor and Patent Attorney at HANA IP LAW FIRM. He also serves as an advisor to Student B.',
+        'Chang Joon Shin is a Senior Advisor and Patent Attorney at Hana IP Law firm. He also serves as an advisor to Student B.',
       studentBTitle: 'About Student B',
       studentBDesc:
-        'Student B is an independent IP studio dedicated to publications from the Animal Intelligence Universe (AIU). We are a small studio with a big dream. We aim to create stories and a new educational world for the next generation—one that offers comfort and a sense of direction in this uncertain and rapidly changing age of AI.',
+        'Student B is an independent IP studio dedicated to creating and publishing stories from the Animal Intelligence Universe (AIU). We are a small studio with a big dream: to create fables for the 21st century—stories that reflect human society through metaphor, capture the joys and sorrows of our times, and offer a sense of comfort.',
       whatWeMakeTitle: 'What We Make',
       bookStoryTitle: 'Book (The Animal Intelligence Story)',
       bookStoryDesc:
         'Student B creates short- and long-form fantasy narratives centered on animal agents who infiltrate the human world to study human knowledge. While presented as the story of animal agents, the series also serves as an allegory for a post-AI world.',
       bookKnowledgeTitle: 'Book (Knowledge Note Series)',
       bookKnowledgeDesc:
-        'Student B also produces short educational booklets that serve as companion books to the narrative series. These booklets are Student B’s attempt to imagine what textbooks might look like in the AI age.',
+        'Student B also produces short nonfiction booklets that complement its narrative series. Through these booklets, Student B explores what knowledge future generations will need in the AI age.',
       comicsTitle: 'Comic (Watching them Humans Series)',
       comicsDesc:
         "As Student B's flagship series and the entry point to its universe, the comic series presents short-form illustrated stories that explore human life in the age of AI through satire and humor.",
