@@ -19,6 +19,11 @@ const META = {
     blurb: '요원들이 전하는 인간 세상 소식',
     outFile: 'aiu-news.ko.json',
   },
+  ja: {
+    sectionTitle: 'AIU ニュース & エージェントレポート',
+    blurb: 'エージェントが伝える人間世界の知らせ',
+    outFile: 'aiu-news.ja.json',
+  },
 }
 
 function writeLang(lang) {
@@ -42,3 +47,4 @@ function writeLang(lang) {
 
 writeLang('en')
 writeLang('ko')
+writeLang('ja')

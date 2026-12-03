@@ -25,6 +25,7 @@ interface AiuNewsData {
 }
 
 const VISIBLE_COUNT = 2
+const AIU_VISIBLE_COUNT = 1
 
 const SNS_LINKS = [
   {
@@ -49,6 +50,7 @@ export default function NewsUpdateSection({ compact = false }: { compact?: boole
   const [data, setData] = useState<NewsUpdateData | null>(null)
   const [aiuData, setAiuData] = useState<AiuNewsData | null>(null)
   const [startIndex, setStartIndex] = useState(0)
+  const [aiuStartIndex, setAiuStartIndex] = useState(0)
   const [isMobile, setIsMobile] = useState(false)
 
   useEffect(() => {
@@ -64,6 +66,7 @@ export default function NewsUpdateSection({ compact = false }: { compact?: boole
     setData(null)
     setAiuData(null)
     setStartIndex(0)
+    setAiuStartIndex(0)
 
     const studentBFile =
       language === 'ko'
@@ -119,6 +122,11 @@ export default function NewsUpdateSection({ compact = false }: { compact?: boole
   const showDesktopArrows = !isMobile && data.articles.length > VISIBLE_COUNT
   const aiuArticles = aiuData?.articles ?? []
   const hasAiuArticles = aiuArticles.length > 0
+  const aiuMaxStart = Math.max(0, aiuArticles.length - AIU_VISIBLE_COUNT)
+  const visibleAiuArticles = isMobile
+    ? aiuArticles
+    : aiuArticles.slice(aiuStartIndex, aiuStartIndex + AIU_VISIBLE_COUNT)
+  const showAiuDesktopArrows = !isMobile && aiuArticles.length > AIU_VISIBLE_COUNT
 
   return (
     <section className={`newsupdate-section${compact ? ' newsupdate-section--compact' : ''}`}>
@@ -191,18 +199,56 @@ export default function NewsUpdateSection({ compact = false }: { compact?: boole
             aria-label={language === 'ko' ? '동물지능 뉴스' : language === 'ja' ? '動物知能ニュース' : 'AIU News'}
           >
             <div className="aiu-news-header">
-              <h2 className="aiu-news-title">
-                {language === 'en' ? (
-                  <>
-                    <span className="aiu-news-line1">AIU</span>
-                    <span className="aiu-news-line2-text">Agent Reports</span>
-                  </>
-                ) : (
-                  <span className="aiu-news-line1">
-                    {language === 'ja' ? '動物エージェント報告' : '동물 요원 보고서'}
-                  </span>
+              <div className="aiu-news-header-top">
+                <h2 className="aiu-news-title">
+                  {language === 'en' ? (
+                    <>
+                      <span className="aiu-news-line1">AIU</span>
+                      <span className="aiu-news-line2-text">Agent Reports</span>
+                    </>
+                  ) : (
+                    <span className="aiu-news-line1">
+                      {language === 'ja' ? '動物エージェント報告' : '동물 요원 보고서'}
+                    </span>
+                  )}
+                </h2>
+                {showAiuDesktopArrows && (
+                  <div className="newsupdate-nav aiu-news-nav">
+                    <button
+                      type="button"
+                      className="newsupdate-nav-btn"
+                      aria-label={
+                        language === 'ko'
+                          ? '이전 보고서'
+                          : language === 'ja'
+                            ? '前の報告'
+                            : 'Previous report'
+                      }
+                      disabled={aiuStartIndex === 0}
+                      onClick={() => setAiuStartIndex((prev) => Math.max(0, prev - 1))}
+                    >
+                      <i className="fas fa-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      className="newsupdate-nav-btn"
+                      aria-label={
+                        language === 'ko'
+                          ? '다음 보고서'
+                          : language === 'ja'
+                            ? '次の報告'
+                            : 'Next report'
+                      }
+                      disabled={aiuStartIndex >= aiuMaxStart}
+                      onClick={() =>
+                        setAiuStartIndex((prev) => Math.min(aiuMaxStart, prev + 1))
+                      }
+                    >
+                      <i className="fas fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                  </div>
                 )}
-              </h2>
+              </div>
               <div className="aiu-news-follow-group">
                 <span className="aiu-news-follow">Follow our news</span>
                 <span className="aiu-news-social">
@@ -247,7 +293,7 @@ export default function NewsUpdateSection({ compact = false }: { compact?: boole
 
               {hasAiuArticles ? (
                 <div className="aiu-news-list">
-                  {aiuArticles.map((article) => (
+                  {visibleAiuArticles.map((article) => (
                     <article
                       key={article.id}
                       className={`aiu-news-item ${article.link ? 'clickable' : ''}`}

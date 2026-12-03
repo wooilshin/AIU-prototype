@@ -4,6 +4,13 @@
   "articles": [
     {
       "id": 1,
+      "title": "AIU News | The Yule Goat",
+      "description": "The Yule Goat is a traditional Scandinavian Christmas symbol. Birds, keep a close eye on it this year and make sure it doesn’t burn down. Don’t ignore it just because it’s a goat! If you spot anyone suspicious, report them to headquarters immediately.",
+      "date": "2026-12-04",
+      "link": "https://www.visitgavle.se/en/gavle-goat"
+    },
+    {
+      "id": 2,
       "title": "AIU News | Gold Under Threat",
       "description": "On October 26, news broke that humans had discovered a massive 1.2-kilogram gold nugget in the northwestern outback of New South Wales, Australia. Australian animals, especially our kangaroo agents, may want to be a little more careful about where we hide our gold nuggets. At this rate, humans might end up taking away our entire fortune.",
       "date": "2026-10-26",

@@ -3,7 +3,7 @@
 Markdown here feeds the homepage **AIU / News & Agent Reports** panel only
 (not Student B News & Announcements).
 
-Put files in `en/` or `ko/`:
+Put files in `en/`, `ko/`, or `ja/`:
 
 ```md
 ---
