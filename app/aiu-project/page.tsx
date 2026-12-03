@@ -36,7 +36,7 @@ Wooil studied public policy at Harvard and computer science at the University of
         'Student B also produces short nonfiction booklets that complement its narrative series. Through these booklets, Student B explores what knowledge future generations will need in the AI age.',
       comicsTitle: 'Comic (Watching them Humans Series)',
       comicsDesc:
-        "As Student B's flagship series and the entry point to its universe, the comic series presents short-form illustrated stories that explore human life in the age of AI through satire and humor.",
+        'Featuring characters from the Animal Intelligence Universe, the comic series presents short-form illustrated stories that explore human life in the age of AI through satire and humor.',
       charactersAlt:
         'Animal Intelligence main characters: Red Fox, Blue Bird, Green Sea Turtle, Capybara, Beaglier, Bunny, Raccoon, White Giraffe, Korat Cat, Barbary Lion, Squirrel, and Black Panther',
     },
