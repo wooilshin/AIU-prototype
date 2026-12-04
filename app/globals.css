@@ -570,15 +570,17 @@ h1, h2, h3, h4, h5, h6 {
 /* ????????? ???? (??? ???) */
 .nav-menu .nav-disabled {
     color: #999;
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 17px;
+    font-weight: var(--font-weight-ui);
     cursor: not-allowed;
     text-decoration: none;
-    transition: color 0.3s;
+    display: inline-block;
+    transform: scaleY(1.05);
+    transform-origin: center;
 }
 
 .nav-menu .nav-disabled:hover {
-    color: #4a90e2;
+    color: #999;
 }
 
 /* ??? ??? ??? ?? ??? (Newsletter, ??? ????? */
@@ -786,8 +788,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .mobile-nav-disabled:hover {
-    background-color: #f5f5f5;
-    color: #4a90e2 !important;
+    background-color: transparent;
+    color: #999 !important;
 }
 
 /* ?????? ???????? ?? */

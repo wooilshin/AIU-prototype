@@ -15,11 +15,6 @@ export function middleware(req: NextRequest) {
     return NextResponse.rewrite(new URL('/under-construction', req.url))
   }
 
-  const labPaths = ['/creative-tech-lab', '/notes', '/techpost']
-  if (!onKoreanHost && labPaths.includes(req.nextUrl.pathname)) {
-    return NextResponse.redirect(new URL('/', req.url))
-  }
-
   const requestHeaders = new Headers(req.headers)
   if (japanese) requestHeaders.set(LANGUAGE_HEADER, 'ja')
 
