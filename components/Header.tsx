@@ -116,7 +116,7 @@ export default function Header() {
             <Link href="/books">{t.books}</Link>
             <Link href="/store">{t.store}</Link>
             <Link href="/aiu-project">{t.aiuProject}</Link>
-            <Link href="/creative-tech-lab">{t.creativeTechLab}</Link>
+            {language !== 'en' && <Link href="/creative-tech-lab">{t.creativeTechLab}</Link>}
           </nav>
           <div className="header-actions">
             <button className="newsletter-btn" onClick={handleNewsletterClick}>
@@ -192,9 +192,11 @@ export default function Header() {
           <Link href="/aiu-project" onClick={handleMenuLinkClick}>
             {t.aiuProject}
           </Link>
-          <Link href="/creative-tech-lab" onClick={handleMenuLinkClick}>
-            {t.creativeTechLab}
-          </Link>
+          {language !== 'en' && (
+            <Link href="/creative-tech-lab" onClick={handleMenuLinkClick}>
+              {t.creativeTechLab}
+            </Link>
+          )}
         </nav>
       </div>
     </header>
