@@ -31,7 +31,7 @@ We are a small studio with a big dream: to create fables for the 21st century—
       whatWeMakeTitle: 'What We Make',
       bookStoryTitle: 'The Animal Intelligence Story (YA Novel)',
       bookStoryDesc:
-        'Student B creates a fantasy novel series centered on animal agents who infiltrate the human world in pursuit of knowledge. Planned as a seven-book saga, the series mirrors our generation’s search for answers amid the uncertainty of the AI age and carries a message of hope embodied in the animals’ motto: “Life will always find a way.”',
+        'Student B creates a fantasy novel series centered on animal agents who infiltrate the human world in pursuit of knowledge. Planned as a seven-book saga, the series carries a message of hope embodied in the animal agents’ motto: “Life will always find a way.”',
       bookKnowledgeTitle: 'Knowledge Note Series',
       bookKnowledgeDesc:
         'Student B also publishes short nonfiction booklets that complement its narrative series. Imagined as guides written by animal agents to build a civilization of their own, these booklets explore what knowledge future generations will need in the AI age.',
@@ -54,18 +54,19 @@ We are a small studio with a big dream: to create fables for the 21st century—
       advisorDesc:
         '스튜던트 비의 IP사업 전반에 대한 자문은 하나특허법인의 고문 신창준 변리사가 맡고 있습니다.',
       studentBTitle: '스튜던트 비에 대하여',
-      studentBDesc:
-        '스튜던트는 ‘동물지능(Animal Intelligence)’이라는 하나의 세계관 아래 만화, 소설, 지식노트, 애니메이션 등 다양한 콘텐츠를 만드는 출판사이자 IP 스튜디오입니다. AI 시대를 살아가는 사람들에게 새로운 재미 그리고 의미를 전할 수 있는 ‘새로운 우화’를 창작하는 것을 목표로 합니다.',
+      studentBDesc: `스튜던트 비는 동물지능 세계(AIU)의 이야기를 만들고 펴내는 독립 IP 스튜디오입니다.
+
+우리는 21세기의 우화를 만들겠다는 큰 꿈을 가진 작은 스튜디오입니다. 인간 사회를 비추는 모험 소설, 우리 시대의 기쁨과 슬픔을 담은 단편과 만화, 그리고 지식의 의미 자체가 달라지는 시대를 헤쳐 나갈 새로운 길을 보여 주는 책을 만들고자 합니다.`,
       whatWeMakeTitle: '스튜던트 비가 만드는 것들',
-      bookStoryTitle: '소설 (내 이름은 시리즈)',
+      bookStoryTitle: '내 이름은 시리즈 (청소년 소설)',
       bookStoryDesc:
-        '인간의 지식을 배우기 위해 인간 세상으로 파견된 동물 요원들의 사연과 모험, 성장을 담은 소설 시리즈입니다. 각 동물의 이야기를 통해 AI 시대의 인간과 사회를 은유적으로 그려냅니다.',
-      bookKnowledgeTitle: '지식서 (지식 노트 시리즈)',
+        '스튜던트 비는 지식을 찾아 인간 세계로 들어간 동물 요원들을 중심으로 한 판타지 소설 시리즈를 만들고 있습니다. 일곱 권으로 기획된 이 시리즈는 동물 요원들의 좌우명 “삶은 언제나 길을 찾는다.”에 담긴 희망의 메시지를 전합니다.',
+      bookKnowledgeTitle: '지식 노트 시리즈',
       bookKnowledgeDesc:
-        '동물지능 시리즈와 함께 읽을 수 있는 짧은 교육용 지식서 시리즈입니다. 동물 요원들이 인간에게서 배운 지식을 정리하는 동시에, AI 시대의 새로운 교과서와 배움은 어떤 모습이어야 할지 상상해 보는 Student B의 실험이기도 합니다.',
-      comicsTitle: '만화 (세상관찰기 시리즈)',
+        '스튜던트 비는 이야기 시리즈와 함께 읽을 수 있는 짧은 논픽션 소책자도 펴내고 있습니다. 동물 요원들이 스스로의 문명을 세우기 위해 쓴 안내서로 구상된 이 책들은, AI 시대에 다음 세대가 어떤 지식을 필요로 할지 탐구합니다.',
+      comicsTitle: '세상관찰기 & 내 이름은 시리즈',
       comicsDesc:
-        '동물지능 캐릭터들의 시선을 통해 AI 시대 인간의 삶과 사회를 관찰하고, 그 속의 모순과 변화를 풍자와 유머로 풀어낸 만화 시리즈입니다.',
+        '동물지능 세계의 캐릭터들이 등장하는 이 책들은 풍자와 따뜻한 이야기로 AI 시대의 불안과 슬픔, 부조리를 그립니다. 주로 어른을 위해 썼지만, 모든 연령의 독자가 읽을 수 있습니다.',
       charactersAlt:
         'Animal Intelligence 주요 캐릭터: Red Fox, Blue Bird, Green Sea Turtle, Capybara, Beaglier, Bunny, Raccoon, White Giraffe, Korat Cat, Barbary Lion, Squirrel, Black Panther',
     },
@@ -82,18 +83,19 @@ We are a small studio with a big dream: to create fables for the 21st century—
       advisorDesc:
         'スチューデント・ビーのIP事業全般についての助言は、ハナ特許法人の顧問であるシン・チャンジュン弁理士が担っています。',
       studentBTitle: 'スチューデント・ビーについて',
-      studentBDesc:
-        'スチューデントは、『動物知能（Animal Intelligence）』という一つの世界観のもと、漫画、小説、知識ノート、アニメーションなど多様なコンテンツを作る出版社であり、IPスタジオです。AI時代を生きる人々に、新しい楽しさと意味を伝える「21世紀の新しい寓話」を創作することを目標としています。',
+      studentBDesc: `スチューデント・ビーは、動物知能の世界（AIU）の物語を創作し、出版する独立したIPスタジオです。
+
+私たちは、21世紀の寓話をつくるという大きな夢を持つ小さなスタジオです。人間社会を映し出す冒険小説、私たちの時代の喜びと悲しみを描く短編と漫画、そして知識の意味そのものが変わりつつある時代を生きるための新しい道を示す本をつくりたいと考えています。`,
       whatWeMakeTitle: 'スチューデント・ビーが作るもの',
-      bookStoryTitle: '小説（私の名前はシリーズ）',
+      bookStoryTitle: '私の名前はシリーズ（YA小説）',
       bookStoryDesc:
-        '人間の知識を学ぶために人間の世界へ派遣された動物エージェントたちの物語と冒険、成長を描いた小説シリーズです。それぞれの動物の物語を通して、AI時代の人間と社会を比喩的に描きます。',
-      bookKnowledgeTitle: '知識書（知識ノートシリーズ）',
+        'スチューデント・ビーは、知識を求めて人間の世界へ入った動物エージェントたちを中心とするファンタジー小説シリーズを制作しています。全7巻として構想されたこのシリーズは、動物エージェントたちのモットー「命は必ず道を見つける。」に込められた希望のメッセージを伝えます。',
+      bookKnowledgeTitle: '知識ノートシリーズ',
       bookKnowledgeDesc:
-        '動物知能シリーズとあわせて読める、短い教育用の知識書シリーズです。動物エージェントたちが人間から学んだ知識を整理すると同時に、AI時代の新しい教科書と学びはどのような姿であるべきかを想像する、Student Bの実験でもあります。',
-      comicsTitle: '漫画（世界観察記シリーズ）',
+        'スチューデント・ビーは、物語シリーズとあわせて読める短いノンフィクションの小冊子も出版しています。動物エージェントたちが自分たち自身の文明を築くために書いた案内書として構想されたこれらの冊子は、AI時代に次の世代がどのような知識を必要とするかを探ります。',
+      comicsTitle: '世界観察記 & 私の名前はシリーズ',
       comicsDesc:
-        '動物知能のキャラクターたちの視線を通してAI時代の人間の暮らしと社会を観察し、その中の矛盾と変化を風刺とユーモアで描いた漫画シリーズです。',
+        '動物知能の世界のキャラクターたちが登場するこれらの本は、風刺と心のこもった物語を通して、AI時代の不安や悲しみ、不条理を描きます。主に大人のために書かれていますが、あらゆる年齢の読者が楽しめます。',
       charactersAlt:
         'Animal Intelligence の主なキャラクター: Red Fox, Blue Bird, Green Sea Turtle, Capybara, Beaglier, Bunny, Raccoon, White Giraffe, Korat Cat, Barbary Lion, Squirrel, Black Panther',
     },
