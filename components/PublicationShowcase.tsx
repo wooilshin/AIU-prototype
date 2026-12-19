@@ -61,6 +61,7 @@ const SHOWCASES: Showcase[] = [
         image: '/images/books/watching-them-humans-2-en.png',
         imageKo: '/images/books/watching-them-humans-2-ko.png',
         alt: 'Watching Them Humans in the AI Age 2',
+        link: 'https://www.amazon.com/dp/B0HWPDWKP4',
         note: {
           en: 'Coming in December',
           ko: '12월 출간 예정',
@@ -219,7 +220,7 @@ export default function PublicationShowcase() {
             <div className="pub-grid">
               <div className="pub-covers">
                 {item.covers.map((cover) => {
-                  const note = cover.note?.[language]
+                  const note = language === 'en' && cover.link ? undefined : cover.note?.[language]
                   const href = note
                     ? undefined
                     : language === 'ko' && cover.linkKo
