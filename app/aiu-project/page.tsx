@@ -25,18 +25,19 @@ Wooil studied public policy at Harvard and computer science at the University of
       advisorDesc:
         'Chang Joon Shin is a Senior Advisor and Patent Attorney at Hana IP Law firm. He also serves as an advisor to Student B.',
       studentBTitle: 'About Student B',
-      studentBDesc:
-        'Student B is an independent IP studio dedicated to creating and publishing stories from the Animal Intelligence Universe (AIU). We are a small studio with a big dream: to create fables for the 21st century—stories that reflect human society through metaphor, capture the joys and sorrows of our times, and offer a sense of comfort.',
+      studentBDesc: `Student B is an independent IP studio dedicated to creating and publishing stories from the Animal Intelligence Universe (AIU).
+
+We are a small studio with a big dream: to create fables for the 21st century—adventure fiction that holds a mirror to human society, short stories and comic books that capture the joys and sorrows of our times, and books that offer new ways to navigate an age in which the very meaning of knowledge is changing.`,
       whatWeMakeTitle: 'What We Make',
-      bookStoryTitle: 'Book (The Animal Intelligence Story)',
+      bookStoryTitle: 'The Animal Intelligence Story (YA Novel)',
       bookStoryDesc:
-        'Student B creates short- and long-form fantasy narratives centered on animal agents who infiltrate the human world to study human knowledge. While presented as the story of animal agents, the series also serves as an allegory for a post-AI world.',
-      bookKnowledgeTitle: 'Book (Knowledge Note Series)',
+        'Student B creates a fantasy novel series centered on animal agents who infiltrate the human world in pursuit of knowledge. Planned as a seven-book saga, the series mirrors our generation’s search for answers amid the uncertainty of the AI age and carries a message of hope embodied in the animals’ motto: “Life will always find a way.”',
+      bookKnowledgeTitle: 'Knowledge Note Series',
       bookKnowledgeDesc:
-        'Student B also produces short nonfiction booklets that complement its narrative series. Through these booklets, Student B explores what knowledge future generations will need in the AI age.',
-      comicsTitle: 'Comic (Watching them Humans Series)',
+        'Student B also publishes short nonfiction booklets that complement its narrative series. Imagined as guides written by animal agents to build a civilization of their own, these booklets explore what knowledge future generations will need in the AI age.',
+      comicsTitle: 'Watching Them Humans... & My Name Is... Series',
       comicsDesc:
-        'Featuring characters from the Animal Intelligence Universe, the comic series presents short-form illustrated stories that explore human life in the age of AI through satire and humor.',
+        'Featuring characters from the Animal Intelligence Universe, these books explore the anxieties, sorrows, and absurdities of the AI age through satire and heartfelt stories. While written primarily for adults, they are accessible to readers of all ages.',
       charactersAlt:
         'Animal Intelligence main characters: Red Fox, Blue Bird, Green Sea Turtle, Capybara, Beaglier, Bunny, Raccoon, White Giraffe, Korat Cat, Barbary Lion, Squirrel, and Black Panther',
     },
