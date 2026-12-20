@@ -18,9 +18,9 @@ She studied design and art at the undergraduate level before pursuing applied li
       techLabTitle: 'Creative Tech Lab',
       techLabDesc: `Joseph holds a Ph.D. in Electrical Engineering from the University of Maryland. He develops safe and playful interactive character systems.
 
-Wooil studied public policy at Harvard and computer science at the University of Pennsylvania. He develops AI-powered character-based games at Student B’s Tech Lab.`,
+Will studied public policy at Harvard and computer science at the University of Pennsylvania. He develops AI-powered character-based games at Student B’s Tech Lab.`,
       bizTitle: 'Biz Team',
-      bizDesc: `Jin holds an MBA from Northwestern and works on IP planning. Guinea handles publishing and publicity.`,
+      bizDesc: `Jin works on IP planning. Guinea handles publishing and publicity.`,
       advisorTitle: 'Advisor',
       advisorDesc:
         'Chang Joon Shin is a Senior Advisor and Patent Attorney at Hana IP Law firm. He also serves as an advisor to Student B.',
@@ -49,7 +49,7 @@ We are a small studio with a big dream: to create fables for the 21st century—
       techLabDesc: `스튜던트 비 테크랩은 동물지능 “지식노트”의 제작을 준비하고 있습니다. 전자공학 박사 Joseph과 컴퓨터공학 석사 Will이 동물지능 스토리를 바탕으로 새로운 디지털 콘텐츠를 기획합니다.`,
       bizTitle: '비지니스 팀',
       bizDesc:
-        'Jin은 노스웨스턴 MBA를 졸업했으며 IP 기획을 담당하고 있습니다. Guinea는 출판 및 홍보를 담당하고 있습니다.',
+        'Jin은 IP 기획을 담당하고 있습니다. Guinea는 출판 및 홍보를 담당하고 있습니다.',
       advisorTitle: '자문',
       advisorDesc:
         '스튜던트 비의 IP사업 전반에 대한 자문은 하나특허법인의 고문 신창준 변리사가 맡고 있습니다.',
@@ -78,7 +78,7 @@ We are a small studio with a big dream: to create fables for the 21st century—
       techLabDesc: `スチューデント・ビー テックラボは、動物知能「知識ノート」の制作を準備しています。電気工学博士のJosephとコンピュータ工学修士のWillが、動物知能の物語をもとに新しいデジタルコンテンツを企画しています。`,
       bizTitle: 'ビジネスチーム',
       bizDesc:
-        'JinはノースウェスタンでMBAを取得し、IP企画を担当しています。Guineaは出版と広報を担当しています。',
+        'JinはIP企画を担当しています。Guineaは出版と広報を担当しています。',
       advisorTitle: '顧問',
       advisorDesc:
         'スチューデント・ビーのIP事業全般についての助言は、ハナ特許法人の顧問であるシン・チャンジュン弁理士が担っています。',
@@ -102,6 +102,50 @@ We are a small studio with a big dream: to create fables for the 21st century—
   }
 
   const t = translations[language]
+
+  const willProfileUrl = 'https://willshin.student-b.com'
+
+  // Open Will's profile site in a small popup window (falls back to a new tab if blocked).
+  const openWillProfile = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault()
+    const width = 560
+    const height = 760
+    const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - width) / 2))
+    const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - height) / 2))
+    const popup = window.open(
+      willProfileUrl,
+      'willshin-profile',
+      `popup=yes,width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes`
+    )
+    if (popup) {
+      popup.opener = null
+      popup.focus()
+    } else {
+      window.open(willProfileUrl, '_blank', 'noopener,noreferrer')
+    }
+  }
+
+  // In the English Tech Lab text, the paragraph starting with "Will" links to his site.
+  const renderTechLabParagraph = (paragraph: string) => {
+    const text = paragraph.trim()
+    if (language === 'en' && text.startsWith('Will ')) {
+      return (
+        <>
+          <a
+            href={willProfileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={openWillProfile}
+            style={{ color: '#4a90e2', textDecoration: 'underline', cursor: 'pointer' }}
+          >
+            Will
+          </a>
+          {text.slice('Will'.length)}
+        </>
+      )
+    }
+    return text
+  }
 
   const whatWeMakeSection = (
     <div className="about-section what-we-make">
@@ -154,7 +198,7 @@ We are a small studio with a big dream: to create fables for the 21st century—
         <h3>{t.techLabTitle}</h3>
         {t.techLabDesc.split('\n\n').map(
           (paragraph, index) =>
-            paragraph.trim() && <p key={index}>{paragraph.trim()}</p>
+            paragraph.trim() && <p key={index}>{renderTechLabParagraph(paragraph)}</p>
         )}
         <p className="staff-contact-email">techlab [at] student-b.com</p>
       </div>
