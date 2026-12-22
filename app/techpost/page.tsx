@@ -5,10 +5,12 @@ import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { useLanguage } from '@/contexts/LanguageContext'
+import type { Language } from '@/lib/language'
 
 type Block =
   | { type: 'p'; text: string }
   | { type: 'systems'; items: { label: string; text: string }[] }
+  | { type: 'lead'; text: string }
   | { type: 'loop'; text: string }
   | { type: 'topic'; title: string; blocks: Block[] }
   | { type: 'musicLink'; linkText: string; text: string }
@@ -16,6 +18,7 @@ type Block =
 type Section = {
   id: string
   title: string
+  subtitle?: string
   number?: number
   blocks: Block[]
   children?: Section[]
@@ -31,11 +34,11 @@ const en: Copy = {
   sections: [
     {
       id: 'why-building-virtual-world',
-      title: 'Why Build a Virtual World?',
+      title: 'Why Build Another Virtual World? What Do We Ultimately Want to Build?',
       blocks: [
         {
           type: 'p',
-          text: 'As AI advances, building virtual worlds filled with characters, environments, stories, and interactions will become dramatically easier. But just because we can create more worlds does not mean that every world deserves to exist. Virtual worlds still consume electricity, computing resources, hardware, and, perhaps most importantly, human attention.',
+          text: 'As AI advances, building virtual worlds filled with characters, environments, stories, and interactions will become dramatically easier. But just because we can create more worlds does not mean that every world deserves to exist.',
         },
         {
           type: 'p',
@@ -45,58 +48,16 @@ const en: Copy = {
           type: 'p',
           text: 'With the Animal Intelligence Universe (AIU), we want to explore a different possibility: a virtual world that is not simply a place for entertainment or escape, but a place where people can learn, teach, experiment, and think about possible futures.',
         },
-      ],
-    },
-    {
-      id: 'what-working-on-now',
-      title: 'What Are We Working on Now?',
-      blocks: [
         {
           type: 'p',
-          text: 'We are currently exploring how to design game systems that have educational meaning without sacrificing what makes a game fun.',
-        },
-        {
-          type: 'p',
-          text: 'In games, a system is essentially a set of rules that determines how one state changes into another. When many such systems interact, they create the dynamics and much of the fun of a game.',
-        },
-        {
-          type: 'p',
-          text: 'We are currently asking how some of the most fundamental game systems should work differently in AIU.',
-        },
-        {
-          type: 'systems',
-          items: [
-            {
-              label: 'Quest System',
-              text: 'How can knowledge and learning become goals, challenges, and adventures?',
-            },
-            {
-              label: 'Combat System',
-              text: 'Many traditional games use combat to create competition, challenge, and reward. What should play that role in AIU?',
-            },
-            {
-              label: 'Item System',
-              text: 'How can the acquisition and application of knowledge lead to the creation of new items? And how might those items connect to UGC (User-Generated Content)?',
-            },
-            {
-              label: 'Progression System',
-              text: 'Instead of simply accumulating experience points, could characters grow by acquiring, connecting, and applying knowledge?',
-            },
-            {
-              label: 'Economic System',
-              text: 'What happens when characters with different knowledge and abilities begin to specialize, collaborate, and trade what they produce?',
-            },
-          ],
-        },
-        {
-          type: 'p',
-          text: 'And there is one thing we consider just as important as learning: fun. We believe that being educational is never an excuse for making a boring game.',
+          text: 'We want to explore how a virtual world can develop through the acquisition, application, and exchange of knowledge.',
         },
       ],
     },
     {
       id: 'what-building-first',
       title: 'What Are We Building First?',
+      subtitle: 'Our first loop',
       blocks: [
         {
           type: 'p',
@@ -107,42 +68,22 @@ const en: Copy = {
           text: 'But we are still at a very early stage. For now, we are focused on building a small prototype in which players talk with Animal Agents, teach them, and help their knowledge and abilities grow.',
         },
         {
-          type: 'p',
-          text: "Imagine sitting in a room with an Animal Agent and teaching it something you have learned. Through conversation and assessment, the system evaluates the Agent's understanding and visualizes its progress through a knowledge graph.",
-        },
-        {
-          type: 'p',
-          text: 'Different Agents may acquire different kinds of knowledge. Players will be able to explore what each Agent knows, how its knowledge has developed over time, and how similar or different its knowledge is compared with that of other Agents.',
-        },
-        {
-          type: 'p',
-          text: 'But acquiring knowledge is only the beginning. We also want to explore what an Agent can do with the knowledge it has acquired.',
-        },
-        {
-          type: 'p',
-          text: 'For example, if an Animal Agent learns about force, torque, and the principles of a lever, could it use that knowledge to design a new tool? Could different combinations of knowledge and materials lead to different inventions?',
-        },
-        {
-          type: 'p',
-          text: 'Rather than simply unlocking predetermined items as characters reach higher levels, we want to explore a system in which knowledge itself determines what an Agent can design and produce within the rules of the virtual world.',
-        },
-        {
-          type: 'p',
-          text: 'The immediate goal is to establish and test the following core game loop:',
-        },
-        {
           type: 'loop',
           text: 'Learn → Teach the Agent → Assess Understanding → Visualize Knowledge → Apply Knowledge → Invent Items → Discover New Problems',
         },
         {
           type: 'p',
-          text: 'We plan to share the prototype and what we learn from developing it on this page.',
+          text: 'But this is only the beginning. We also want to explore what an Agent can do with the knowledge it has acquired. For example, if an Animal Agent learns about force, torque, and the principles of a lever, could it use that knowledge to design a new tool? Could different combinations of knowledge and materials lead to different inventions?',
+        },
+        {
+          type: 'p',
+          text: 'Rather than simply unlocking predetermined items as characters reach higher levels, we want to explore a system in which knowledge itself determines what an Agent can design and produce within the rules of the virtual world.',
         },
       ],
     },
     {
       id: 'from-learning-to-civilization',
-      title: 'From Individual Learning to Civilization',
+      title: 'Where Are We Heading? From Individual Learning to Civilization',
       blocks: [
         {
           type: 'p',
@@ -162,159 +103,47 @@ const en: Copy = {
         },
         {
           type: 'p',
-          text: 'Over time, we want to explore how individual learning can contribute to the development of an entire civilization.',
-        },
-        {
-          type: 'loop',
-          text: 'Individual Learning → Invention → Knowledge Exchange → Collaboration and Specialization → Economic and Social Development → Civilization',
-        },
-        {
-          type: 'p',
           text: 'This is where our interests in knowledge graphs, agent-based modeling (ABM), multi-agent systems, economics, and artificial intelligence come together.',
-        },
-        {
-          type: 'p',
-          text: 'Rather than predetermining how a civilization should develop, we want to investigate how different patterns of learning, knowledge exchange, and decision-making might lead to different outcomes.',
-        },
-        {
-          type: 'p',
-          text: 'Ultimately, we want to explore the possibility of building a virtual civilization whose development is shaped by what its inhabitants and players learn.',
         },
       ],
     },
     {
-      id: 'where-do-we-use-ai',
-      title: 'Where Do We Use AI?',
-      blocks: [],
+      id: 'what-working-on-now',
+      title: 'What Are Our Research Areas?',
+      blocks: [
+        {
+          type: 'p',
+          text: 'In developing the Animal Intelligence Universe (AIU) game, we are exploring three major areas in which AI can play a role.',
+        },
+        {
+          type: 'p',
+          text: 'The first is how AI can help us build the game. The second is how AI can help us build a world that evolves through the actions of its inhabitants. The third, and perhaps the most important area of our research, is how AI can help us understand what we know, what we have learned, and what we still need to learn.',
+        },
+      ],
       children: [
         {
-          id: 'level-ai',
+          id: 'ai-assisted-development',
           number: 1,
-          title: 'Level AI — Letting the World Change',
+          title: 'AI-Assisted Game Development',
           blocks: [
+            { type: 'lead', text: 'How can a small team build a large world?' },
             {
               type: 'p',
-              text: 'One area we consider particularly important is Level AI. We are exploring how AI can be connected to Level Design and Procedural Content Generation (PCG), allowing the world to change in response to the actions of players and Animal Agents.',
+              text: 'AIU is an ambitious project for a small creative team like ours.',
             },
             {
               type: 'p',
-              text: 'The AIU game does have a clear long-term objective. Animal Agents must eventually save their world, and the world has a World Countdown Clock marking the time remaining before its end. But we do not want to predetermine every path that leads toward that goal.',
+              text: 'We are therefore exploring how generative AI and automation can reduce the time and resources required to develop a game, from programming and asset production to testing and debugging.',
             },
             {
-              type: 'p',
-              text: "Instead, we want the challenges, opportunities, and environments encountered by players to evolve alongside the knowledge, technologies, and decisions of the world's inhabitants.",
-            },
-          ],
-        },
-        {
-          id: 'character-ai',
-          number: 2,
-          title: 'Character AI — Characters That Learn and Evaluate',
-          blocks: [
-            {
-              type: 'p',
-              text: 'In conventional games, AI is often used to determine how characters move, make decisions, and respond to the world around them. In our case, the emphasis is different.',
-            },
-            {
-              type: 'p',
-              text: 'We use AI first and foremost to enable conversations with Animal Agents, to evaluate the knowledge acquired through those interactions, and to maintain a persistent representation of what each Agent has learned.',
-            },
-            {
-              type: 'p',
-              text: 'Rather than giving every Animal Agent access to the same knowledge simply because they use the same underlying language model, we want to develop a system in which each Agent has its own learning history, knowledge profile, and abilities.',
-            },
-            {
-              type: 'p',
-              text: 'An important part of this research is distinguishing what an underlying language model already knows from what an individual Animal Agent has learned and demonstrated through interactions within the game.',
-            },
-            {
-              type: 'p',
-              text: 'We are also interested in how AI can evaluate what players have learned, provide meaningful feedback, and help them identify what they need to learn next.',
-            },
-            {
-              type: 'p',
-              text: 'Our long-term goal is to embed an AI system designed specifically for learning directly into the game engine, rather than treating AI simply as an external feature.',
-            },
-            {
-              type: 'p',
-              text: 'To explore this possibility, we are experimenting with open-source language models, knowledge retrieval, persistent memory, and on-device AI inference.',
-            },
-          ],
-        },
-        {
-          id: 'knowledge-ai',
-          number: 3,
-          title: 'Knowledge AI — Mapping and Visualizing Human Knowledge',
-          blocks: [
-            {
-              type: 'p',
-              text: 'Another important area of our research is how to represent human knowledge within a virtual world.',
-            },
-            {
-              type: 'p',
-              text: 'Human knowledge is not simply a collection of independent facts. Concepts are connected to one another, some concepts require an understanding of others, and different fields of knowledge often come together to solve a single problem.',
-            },
-            {
-              type: 'p',
-              text: 'We are exploring how knowledge graphs can represent these relationships and how they can be connected to the learning histories of individual Animal Agents.',
-            },
-            {
-              type: 'p',
-              text: 'Our long-term goal is to develop a continually expanding knowledge graph covering different fields of human knowledge, including mathematics, natural sciences, engineering, computer science, economics, history, and philosophy.',
-            },
-            {
-              type: 'p',
-              text: 'Rather than building the entire structure from scratch, we want to draw upon existing open educational resources and research on curriculum mapping and educational knowledge graphs, including work associated with MIT, the University of Texas at Austin, and Tsinghua University.',
-            },
-            {
-              type: 'p',
-              text: 'For us, a knowledge graph is not simply a database or a visualization tool. It could become part of the underlying structure of the game itself, connecting learning, character progression, quests, inventions, and technological development.',
-            },
-            {
-              type: 'p',
-              text: 'We are also exploring how knowledge graphs, learning assessment, and adaptive learning systems could be combined to support personalized learning experiences for both players and Animal Agents.',
-            },
-          ],
-        },
-        {
-          id: 'emergent-quests',
-          number: 4,
-          title: 'AI-Generated Quests and Emergent Learning',
-          blocks: [
-            {
-              type: 'p',
-              text: 'We are especially interested in using AI to generate quests and intermediate goals.',
-            },
-            {
-              type: 'p',
-              text: 'Rather than having every path predetermined by the game designer, we want to explore how AI can create new quests based on what Animal Agents have learned, what they still need to learn, what they are capable of producing, and what is happening in the world around them.',
-            },
-            {
-              type: 'p',
-              text: 'A new problem may require knowledge that an Agent does not yet possess. Solving that problem may require learning from a player, exchanging knowledge with another Agent, or combining several existing technologies to create something new.',
-            },
-            {
-              type: 'p',
-              text: 'This raises a question that particularly interests us:',
-            },
-            {
-              type: 'p',
-              text: 'What happens when different knowledge is learned and taught, different intermediate goals are pursued, and Animal Agents begin interacting with one another in ways we did not explicitly design?',
-            },
-            {
-              type: 'p',
-              text: 'AIU could become an experimental space for studying this kind of emergent learning and, eventually, the emergence of technologies, economies, and civilizations.',
-            },
-          ],
-        },
-        {
-          id: 'workflow',
-          number: 5,
-          title: 'Workflow — Reducing the Time It Takes to Build',
-          blocks: [
-            {
-              type: 'p',
-              text: 'We use generative AI extensively to reduce repetitive and time-consuming parts of game production.',
+              type: 'topic',
+              title: 'Programming and Development',
+              blocks: [
+                {
+                  type: 'p',
+                  text: 'We are experimenting with AI coding agents and the Model Context Protocol (MCP) to connect AI with game engines and other development tools, automate repetitive tasks, and shorten the time between an idea and a playable prototype.',
+                },
+              ],
             },
             {
               type: 'topic',
@@ -322,15 +151,7 @@ const en: Copy = {
               blocks: [
                 {
                   type: 'p',
-                  text: 'When turning our original character designs into 3D assets, we plan to use AI-assisted tools for processes such as mesh generation and rigging, tasks that traditionally required substantial manual work in tools such as Blender.',
-                },
-                {
-                  type: 'p',
-                  text: 'However, the original character artwork itself is drawn by us, not generated by AI.',
-                },
-                {
-                  type: 'p',
-                  text: 'As we have emphasized throughout the project, we prefer to create the fundamental parts of the work, including the stories, characters, and original artwork, by hand whenever possible. These are the things that determine the original creative direction of AIU.',
+                  text: 'When turning our original character designs into 3D assets, we plan to use AI-assisted tools for processes such as mesh generation, rigging, and animation, which traditionally required substantial manual work in tools such as Blender.',
                 },
               ],
             },
@@ -345,32 +166,160 @@ const en: Copy = {
                 },
                 {
                   type: 'p',
-                  text: 'Over time, we plan to expand into pop and other genres, giving individual Agents music that reflects their personalities, stories, and place within the AIU world.',
+                  text: 'Over time, we plan to expand into pop and other genres, giving individual Animal Agents music that reflects their personalities, stories, and place within the AIU world.',
+                },
+              ],
+            },
+            {
+              type: 'topic',
+              title: 'Automated Playtesting and Quality Assurance',
+              blocks: [
+                {
+                  type: 'p',
+                  text: 'Another area we are particularly interested in is automated playtesting.',
+                },
+                {
+                  type: 'p',
+                  text: 'Can an Animal Agent complete its training? Can a player acquire an item without having learned the knowledge required to create it? Can a particular combination of technologies disrupt the entire economy of an animal civilization?',
+                },
+                {
+                  type: 'p',
+                  text: 'We are exploring how AI agents and simulations can help us identify these problems throughout the development process.',
                 },
               ],
             },
           ],
         },
-      ],
-    },
-    {
-      id: 'what-ultimately-build',
-      title: 'What Do We Ultimately Want to Build?',
-      blocks: [
-        { type: 'p', text: 'We do not simply want to build a game that uses AI.' },
         {
-          type: 'p',
-          text: 'We want to explore how a virtual world can develop through the acquisition, application, and exchange of knowledge.',
+          id: 'in-game-ai',
+          number: 2,
+          title: 'In-Game AI Systems',
+          blocks: [
+            {
+              type: 'lead',
+              text: 'What happens when we let the world evolve on its own?',
+            },
+            {
+              type: 'p',
+              text: 'The AIU game does have a clear long-term objective. Animal Agents must eventually save their world, and a World Countdown Clock marks the time remaining before its end.',
+            },
+            {
+              type: 'p',
+              text: 'But we do not want to predetermine every path that leads toward that goal.',
+            },
+            {
+              type: 'p',
+              text: 'We want to see what happens when Animal Agents acquire different knowledge, make different decisions, develop different technologies, and interact with one another.',
+            },
+            {
+              type: 'topic',
+              title: 'Character AI',
+              blocks: [
+                {
+                  type: 'p',
+                  text: 'We are exploring how language models, persistent memory, and decision-making systems can enable Animal Agents to engage in conversations, remember past experiences, develop relationships, and make decisions based on their individual circumstances.',
+                },
+                {
+                  type: 'p',
+                  text: 'Even two Animal Agents of the same species may eventually become very different from one another depending on what they have learned, whom they have met, and what they have experienced.',
+                },
+              ],
+            },
+            {
+              type: 'topic',
+              title: 'Level AI and Procedural Content Generation',
+              blocks: [
+                {
+                  type: 'p',
+                  text: 'We are particularly interested in connecting AI with Level Design and Procedural Content Generation (PCG).',
+                },
+                {
+                  type: 'p',
+                  text: "We want the environments, challenges, and opportunities encountered by players to evolve alongside the knowledge, technologies, and decisions of the world's inhabitants.",
+                },
+              ],
+            },
+            {
+              type: 'topic',
+              title: 'Simulating Animal Civilizations',
+              blocks: [
+                {
+                  type: 'p',
+                  text: 'What happens when thousands of Animal Agents begin learning from one another, exchanging resources, competing, cooperating, and developing technologies?',
+                },
+                {
+                  type: 'p',
+                  text: 'To explore these questions, we are interested in Agent-Based Modeling (ABM), Multi-Agent Reinforcement Learning (MARL), and recent developments in World Models.',
+                },
+              ],
+            },
+          ],
         },
         {
-          type: 'p',
-          text: 'We also want to explore whether such a world could become a place where people not only play games but also learn, teach, create, and contribute to something that continues to grow over time.',
+          id: 'learning-assessment-personalization',
+          number: 3,
+          title: 'AI-Driven Learning, Assessment, and Personalization',
+          blocks: [
+            {
+              type: 'topic',
+              title: 'Mapping Human Knowledge',
+              blocks: [
+                { type: 'p', text: 'Human knowledge is deeply interconnected.' },
+                {
+                  type: 'p',
+                  text: 'Understanding calculus requires familiarity with earlier mathematical concepts. Building a bridge requires knowledge of geometry, mechanics, and materials. Developing a civilization requires the interaction of countless disciplines.',
+                },
+                {
+                  type: 'p',
+                  text: 'We are exploring how knowledge graphs can represent these relationships and how they can be connected to the learning histories of individual players and Animal Agents.',
+                },
+                {
+                  type: 'p',
+                  text: 'Our long-term goal is to develop a continually expanding knowledge graph covering different fields of human knowledge, including mathematics, natural sciences, engineering, computer science, economics, history, and philosophy.',
+                },
+                {
+                  type: 'p',
+                  text: 'We are also interested in how graph-based learning methods, including Geometric Deep Learning, could help us analyze learning patterns and relationships between concepts.',
+                },
+                {
+                  type: 'p',
+                  text: 'Within AIU, we want players to be able to visualize what they have learned, how different concepts are connected, what they are capable of creating with their knowledge, and what they still need to learn.',
+                },
+              ],
+            },
+            {
+              type: 'topic',
+              title: 'Learning Assessment and Personalization',
+              blocks: [
+                {
+                  type: 'p',
+                  text: 'Two players may arrive at the same answer with very different levels of understanding. One may have memorized a formula, while the other may understand how and why it works.',
+                },
+                { type: 'lead', text: 'How can AI distinguish between the two?' },
+                {
+                  type: 'p',
+                  text: "We are exploring how conversations, explanations, follow-up questions, and practical problem-solving can be used to evaluate a player's understanding.",
+                },
+                {
+                  type: 'p',
+                  text: 'We are particularly interested in combining AI-based assessment, knowledge tracing, knowledge graphs, and adaptive learning systems to provide personalized feedback and learning experiences.',
+                },
+              ],
+            },
+            {
+              type: 'p',
+              text: 'After all, one of the reasons we started Animal Intelligence was to explore what future generations should learn in the age of AI and how they might learn it.',
+            },
+            {
+              type: 'p',
+              text: 'And we have always been curious about one particular possibility.',
+            },
+            {
+              type: 'lead',
+              text: 'What if one of the best ways for humans to learn was to teach animal agents?',
+            },
+          ],
         },
-        {
-          type: 'p',
-          text: 'Whether this vision can become a genuinely enjoyable game, a meaningful educational environment, or a useful platform for studying the development of civilizations remains an open question.',
-        },
-        { type: 'p', text: 'That is what we want to find out.' },
       ],
     },
   ],
@@ -381,306 +330,124 @@ const ko: Copy = {
   sections: [
     {
       id: 'why-building-virtual-world',
-      title: '왜 또 하나의 새로운 가상세계를 만들려고 하는가',
+      title: '왜 또 하나의 가상세계를 만드는가? 우리가 궁극적으로 만들고 싶은 것은 무엇인가?',
       blocks: [
         {
           type: 'p',
-          text: 'AI의 발전으로 앞으로는 캐릭터와 환경, 이야기와 상호작용을 갖춘 가상세계를 만드는 일이 지금보다 훨씬 쉬워질 것이다. 그러나 만들기 쉬워진다고 해서 모든 세계가 존재할 가치가 생기는 것은 아니다. 가상세계 역시 전기와 연산 자원, 하드웨어, 그리고 사람들의 시간을 소비한다.',
+          text: 'AI가 발전하면서 캐릭터, 환경, 이야기, 상호작용으로 가득한 가상세계를 만드는 일은 훨씬 쉬워질 것이다. 하지만 더 많은 세계를 만들 수 있다고 해서 모든 세계가 존재할 가치가 있는 것은 아니다.',
         },
         {
           type: 'p',
-          text: '수많은 세계를 만들 수 있는 시대가 올수록 선택은 오히려 중요해진다. 결국 우리는 언젠가 “왜 이렇게 많은 자원을 사용하면서 또 하나의 Virtual World를 만들어야 하는가?”라는 질문을 하게 될 것이다.',
+          text: '만들 수 있는 세계의 수가 넘쳐나게 될수록, 어떤 세계를 만들 가치가 있는지 선택하는 일은 더욱 중요해진다. 결국 우리는 스스로에게 물어야 할 것이다. “왜 이 모든 자원을 들여 또 하나의 가상세계를 만들어야 하는가?”',
         },
         {
           type: 'p',
-          text: 'Animal Intelligence Universe(AIU)는 가상세계를 단순한 오락이나 현실도피의 공간이 아니라, 배우고, 가르치고, 실험하며 미래를 생각해볼 수 있는 공간으로 만들고 싶다.',
-        },
-      ],
-    },
-    {
-      id: 'what-working-on-now',
-      title: '지금 우리팀은 무엇을 하고 있는가',
-      blocks: [
-        {
-          type: 'p',
-          text: "우리는 현재 '교육적인 의미를 담으면서도 게임으로서의 재미를 잃지 않는 게임 시스템을 어떻게 설계할 것인가'를 고민하고 있다.",
+          text: '우리는 애니멀 인텔리전스 유니버스(AIU)를 통해 다른 가능성을 탐구하고 싶다. 단순히 즐기거나 현실에서 도피하는 공간이 아니라, 사람들이 배우고, 가르치고, 실험하고, 가능한 미래를 함께 생각할 수 있는 가상세계다.',
         },
         {
           type: 'p',
-          text: '게임에서 시스템은 어떤 상태가 다른 상태로 어떻게 변화하는지를 결정하는 규칙의 집합이다. 이러한 시스템들이 서로 맞물리면서 게임의 역동성과 재미의 상당 부분이 만들어진다.',
-        },
-        {
-          type: 'p',
-          text: '우리는 가장 기본적인 게임 시스템들이 AIU에서는 어떻게 달라져야 하는지를 묻고 있다.',
-        },
-        {
-          type: 'systems',
-          items: [
-            {
-              label: '퀘스트 시스템(Quest System)',
-              text: '지식과 학습을 어떻게 목표와 도전, 모험으로 바꿀 것인가.',
-            },
-            {
-              label: '전투 시스템(Combat System)',
-              text: '기존의 많은 게임이 전투를 통해 경쟁, 도전, 보상을 구현했다면 AIU에서는 무엇이 그 역할을 할 것인가.',
-            },
-            {
-              label: '아이템 시스템(Item System)',
-              text: '지식의 습득과 활용이 어떻게 새로운 아이템의 제작으로 이어질 수 있을까. 그리고 그 아이템을 UGC(User-Generated Content)와 어떻게 연결할 수 있을까.',
-            },
-            {
-              label: '성장 시스템(Progression System)',
-              text: '단순히 경험치를 쌓는 대신, 지식을 습득하고 연결하고 활용하면서 캐릭터가 성장할 수는 없을까.',
-            },
-            {
-              label: '경제 시스템(Economic System)',
-              text: '서로 다른 지식과 능력을 가진 캐릭터들이 전문화하고 협력하며, 자신이 만든 것을 거래하기 시작하면 어떤 일이 벌어질까.',
-            },
-          ],
-        },
-        {
-          type: 'p',
-          text: "그리고 우리가 학습만큼이나 중요하게 생각하는 것이 '재미'다. 교육적이라는 이유로 재미없는 게임이 되어서는 안 된다는 것이 우리의 믿음이다.",
+          text: '우리는 지식의 습득과 활용, 교환을 통해 가상세계가 어떻게 발전할 수 있는지 탐구하고 싶다.',
         },
       ],
     },
     {
       id: 'what-building-first',
-      title: '당장 무엇을 할 것인가',
+      title: '우리는 무엇을 가장 먼저 만들고 있는가?',
+      subtitle: '우리의 첫 번째 루프',
       blocks: [
         {
           type: 'p',
-          text: '장기적으로는 AIU를 대규모 가상세계로 발전시키고, 결국 그 세계에 맞게 설계된 엔진을 구축하는 것이 우리의 꿈이다.',
+          text: '우리의 장기적인 꿈은 AIU를 대규모 가상세계로 발전시키고, 궁극적으로는 그 세계만을 위한 엔진을 만드는 것이다.',
         },
         {
           type: 'p',
-          text: '하지만 우리는 아직 아주 초기 단계에 있다. 지금은 플레이어가 동물 요원과 대화하고, 요원을 가르치며, 요원의 지식과 능력이 성장하도록 돕는 작은 프로토타입을 만드는 데 집중하고 있다.',
-        },
-        {
-          type: 'p',
-          text: '동물 요원과 한 방에 앉아, 자신이 배운 것을 가르치는 장면을 상상해 보자. 대화와 평가를 통해 시스템은 요원의 이해도를 판단하고, 그 성장 과정을 지식 그래프(knowledge graph)로 시각화한다.',
-        },
-        {
-          type: 'p',
-          text: '요원마다 습득하는 지식의 종류는 다를 수 있다. 플레이어는 각 요원이 무엇을 알고 있는지, 시간이 지나면서 그 지식이 어떻게 발전해 왔는지, 그리고 다른 요원의 지식과 얼마나 비슷하거나 다른지를 탐색할 수 있게 된다.',
-        },
-        {
-          type: 'p',
-          text: '하지만 지식을 습득하는 것은 시작에 불과하다. 요원이 습득한 지식으로 무엇을 할 수 있는지도 탐구하고 싶다.',
-        },
-        {
-          type: 'p',
-          text: '예를 들어 동물 요원이 힘과 토크, 지렛대의 원리를 배웠다면 그 지식을 활용해 새로운 도구를 설계할 수 있을까? 지식과 재료의 조합이 달라지면 서로 다른 발명품이 나올 수 있을까?',
-        },
-        {
-          type: 'p',
-          text: '캐릭터가 레벨에 도달할 때마다 미리 정해진 아이템이 해금되는 방식이 아니라, 지식 자체가 가상세계의 규칙 안에서 요원이 무엇을 설계하고 만들어낼 수 있는지를 결정하는 시스템을 탐구하고 싶다.',
-        },
-        {
-          type: 'p',
-          text: '당장의 목표는 다음의 핵심 게임 루프를 구현하고 검증하는 것이다.',
+          text: '하지만 아직은 매우 초기 단계다. 지금은 플레이어가 애니멀 에이전트와 대화하고, 그들을 가르치며, 지식과 능력이 성장하도록 돕는 작은 프로토타입을 만드는 데 집중하고 있다.',
         },
         {
           type: 'loop',
-          text: '배운다 → 요원에게 가르친다 → 이해도를 평가한다 → 지식을 시각화한다 → 지식을 활용한다 → 아이템을 발명한다 → 새로운 문제를 발견한다',
+          text: '배우기 → 에이전트 가르치기 → 이해도 평가 → 지식 시각화 → 지식 활용 → 아이템 발명 → 새로운 문제 발견',
         },
         {
           type: 'p',
-          text: '프로토타입과 개발 과정에서 배운 점은 이 페이지를 통해 공유할 예정이다.',
+          text: '하지만 이것은 시작일 뿐이다. 우리는 에이전트가 습득한 지식으로 무엇을 할 수 있는지도 탐구하고 싶다. 예를 들어 애니멀 에이전트가 힘, 토크, 지렛대의 원리를 배웠다면, 그 지식으로 새로운 도구를 설계할 수 있을까? 지식과 재료의 조합에 따라 서로 다른 발명이 나올 수 있을까?',
+        },
+        {
+          type: 'p',
+          text: '캐릭터의 레벨이 오를 때마다 정해진 아이템을 해금하는 방식이 아니라, 지식 그 자체가 가상세계의 규칙 안에서 에이전트가 무엇을 설계하고 만들 수 있는지를 결정하는 시스템을 탐구하고 싶다.',
         },
       ],
     },
     {
       id: 'from-learning-to-civilization',
-      title: '개인의 학습에서 문명으로',
+      title: '우리는 어디로 가고 있는가? 개인의 학습에서 문명으로',
       blocks: [
         {
           type: 'p',
-          text: '이 단순한 게임 루프를 동물 요원 한 명을 넘어 확장하면 어떤 일이 일어날까?',
+          text: '이 단순한 게임 루프를 하나의 애니멀 에이전트를 넘어 확장하면 어떻게 될까?',
         },
         {
           type: 'p',
-          text: '수천 명의 동물 요원이 서로 다른 지식을 습득하는 세계를 상상해 보자. 어떤 요원은 수학에, 어떤 요원은 공학에, 어떤 요원은 농업에, 또 어떤 요원은 자연 세계를 이해하는 데 더 뛰어나게 될 수 있다.',
+          text: '수천 명의 애니멀 에이전트가 서로 다른 지식을 습득하는 세계를 상상해 보자. 어떤 에이전트는 수학에, 어떤 에이전트는 공학에, 또 어떤 에이전트는 농업이나 자연 세계를 이해하는 데 더 뛰어나게 될 것이다.',
         },
         {
           type: 'p',
-          text: '이들이 서로 교류하면서 지식을 주고받고, 함께 일하고, 서로 다른 활동에 전문화하며, 누구도 혼자서는 만들 수 없었던 것을 만들어내기 시작할 수 있다.',
+          text: '이들이 서로 상호작용하며 지식을 교환하고, 협력하고, 각자 다른 일에 전문화되면서, 혼자서는 만들 수 없던 것들을 만들어 낼 수도 있다.',
         },
         {
           type: 'p',
-          text: '공동체마다 가진 지식과 살아가는 환경에 따라 서로 다른 기술과 경제 체제, 사회 조직 방식을 발전시킬 수도 있다.',
+          text: '공동체마다 가진 지식과 살아가는 환경에 따라 서로 다른 기술, 경제 체제, 사회 조직 방식을 발전시킬 수도 있다.',
         },
         {
           type: 'p',
-          text: '우리는 시간이 흐르면서 개인의 학습이 한 문명의 발전으로 어떻게 이어질 수 있는지 탐구하고 싶다.',
-        },
-        {
-          type: 'loop',
-          text: '개인의 학습 → 발명 → 지식 교환 → 협력과 전문화 → 경제·사회 발전 → 문명',
-        },
-        {
-          type: 'p',
-          text: '지식 그래프, 에이전트 기반 모델링(ABM), 멀티 에이전트 시스템, 경제학, 인공지능에 대한 우리의 관심이 만나는 지점이 바로 여기다.',
-        },
-        {
-          type: 'p',
-          text: '문명이 어떻게 발전해야 하는지를 미리 정해 두기보다, 서로 다른 학습 방식과 지식 교환, 의사결정 패턴이 어떤 서로 다른 결과로 이어지는지 살펴보고 싶다.',
-        },
-        {
-          type: 'p',
-          text: '궁극적으로는 그 세계의 주민과 플레이어가 배운 것에 따라 발전이 결정되는 가상 문명을 만들 수 있는지 탐구하고자 한다.',
+          text: '바로 이곳에서 지식 그래프, 에이전트 기반 모델링(ABM), 멀티 에이전트 시스템, 경제학, 인공지능에 대한 우리의 관심이 하나로 만난다.',
         },
       ],
     },
     {
-      id: 'where-do-we-use-ai',
-      title: 'AI는 어디에 활용되는가',
-      blocks: [],
+      id: 'what-working-on-now',
+      title: '우리의 연구 분야는 무엇인가?',
+      blocks: [
+        {
+          type: 'p',
+          text: '애니멀 인텔리전스 유니버스(AIU) 게임을 개발하면서, 우리는 AI가 역할을 할 수 있는 세 가지 주요 분야를 탐구하고 있다.',
+        },
+        {
+          type: 'p',
+          text: '첫째는 AI가 게임을 만드는 데 어떻게 도움이 될 수 있는가이다. 둘째는 AI가 그 세계의 구성원들의 행동을 통해 진화하는 세계를 만드는 데 어떻게 도움이 될 수 있는가이다. 셋째이자 어쩌면 우리 연구에서 가장 중요한 분야는, AI가 우리가 무엇을 알고, 무엇을 배웠으며, 앞으로 무엇을 더 배워야 하는지 이해하는 데 어떻게 도움이 될 수 있는가이다.',
+        },
+      ],
       children: [
         {
-          id: 'level-ai',
+          id: 'ai-assisted-development',
           number: 1,
-          title: 'Level AI — 세계가 스스로 변화하게 만들기',
+          title: 'AI 기반 게임 개발',
           blocks: [
+            { type: 'lead', text: '작은 팀이 어떻게 큰 세계를 만들 수 있을까?' },
             {
               type: 'p',
-              text: '우리가 특히 중요하게 생각하는 영역이 Level AI다. AI를 게임의 Level Design과 Procedural Content Generation(PCG)에 연결하여 플레이어와 동물 요원의 행동에 따라 세계가 변화하도록 만드는 방법을 고민하고 있다.',
+              text: 'AIU는 우리처럼 작은 창작 팀에게는 야심 찬 프로젝트다.',
             },
             {
               type: 'p',
-              text: "AIU 게임에는 분명한 장기 목표가 있다. 동물 요원들은 결국 자신들의 세계를 구해야 하며, 세계에는 종말까지 남은 시간을 나타내는 '종말 시계(World Countdown Clock)'가 존재한다. 하지만 그 목표에 이르는 모든 경로를 미리 정해 두고 싶지는 않다.",
-            },
-            {
-              type: 'p',
-              text: '대신 플레이어가 마주하는 도전과 기회, 환경이 세계 주민들의 지식과 기술, 결정과 함께 진화하기를 바란다.',
-            },
-          ],
-        },
-        {
-          id: 'character-ai',
-          number: 2,
-          title: 'Character AI — 배우고 평가하는 캐릭터',
-          blocks: [
-            {
-              type: 'p',
-              text: '기존 게임에서 AI는 종종 캐릭터가 어떻게 움직이고, 판단하고, 주변 세계에 반응하는지를 결정하는 데 쓰인다. 우리의 경우 강조점은 다르다.',
-            },
-            {
-              type: 'p',
-              text: '우리는 AI를 무엇보다 Animal Agent와의 대화를 가능하게 하고, 그 상호작용을 통해 습득한 지식을 평가하며, 각 요원이 무엇을 배웠는지에 대한 지속적인 기록을 유지하는 데 사용한다.',
-            },
-            {
-              type: 'p',
-              text: '같은 언어 모델을 쓴다는 이유만으로 모든 Animal Agent가 같은 지식을 갖도록 하는 대신, 각 요원이 고유한 학습 이력과 지식 프로필, 능력을 갖는 시스템을 만들고 싶다.',
-            },
-            {
-              type: 'p',
-              text: '이 연구의 중요한 부분은 기반 언어 모델이 이미 알고 있는 것과, 개별 Animal Agent가 게임 안에서의 상호작용을 통해 실제로 배우고 보여준 것을 구분하는 일이다.',
-            },
-            {
-              type: 'p',
-              text: '또한 AI가 플레이어가 배운 것을 평가하고, 의미 있는 피드백을 주며, 다음에 무엇을 배워야 하는지 알려주는 방법에도 관심이 있다.',
-            },
-            {
-              type: 'p',
-              text: '장기적인 목표는 AI를 단순한 외부 기능으로 다루지 않고, 학습을 위해 특별히 설계된 AI 시스템을 게임 엔진 안에 직접 내장하는 것이다.',
-            },
-            {
-              type: 'p',
-              text: '이 가능성을 탐구하기 위해 오픈소스 언어 모델, 지식 검색, 지속적 메모리, 온디바이스 AI 추론을 실험하고 있다.',
-            },
-          ],
-        },
-        {
-          id: 'knowledge-ai',
-          number: 3,
-          title: 'Knowledge AI — 인간의 지식을 지도화하고 시각화하기',
-          blocks: [
-            {
-              type: 'p',
-              text: '우리 연구의 또 다른 중요한 영역은 가상세계 안에서 인간의 지식을 어떻게 표현할 것인가이다.',
-            },
-            {
-              type: 'p',
-              text: '인간의 지식은 서로 독립된 사실의 모음이 아니다. 개념들은 서로 연결되어 있고, 어떤 개념은 다른 개념에 대한 이해를 전제로 하며, 서로 다른 분야의 지식이 모여 하나의 문제를 해결하기도 한다.',
-            },
-            {
-              type: 'p',
-              text: '우리는 지식 그래프가 이러한 관계를 어떻게 표현할 수 있는지, 그리고 이를 개별 Animal Agent의 학습 이력과 어떻게 연결할 수 있는지 탐구하고 있다.',
-            },
-            {
-              type: 'p',
-              text: '장기적인 목표는 수학, 자연과학, 공학, 컴퓨터 과학, 경제학, 역사, 철학 등 인간 지식의 다양한 분야를 아우르며 계속 확장되는 지식 그래프를 개발하는 것이다.',
-            },
-            {
-              type: 'p',
-              text: '전체 구조를 처음부터 새로 만들기보다, MIT, 텍사스대학교 오스틴 캠퍼스, 칭화대학교와 관련된 연구를 포함해 기존의 공개 교육 자원(open educational resources)과 커리큘럼 매핑, 교육용 지식 그래프에 관한 연구를 활용하고자 한다.',
-            },
-            {
-              type: 'p',
-              text: '우리에게 지식 그래프는 단순한 데이터베이스나 시각화 도구가 아니다. 학습, 캐릭터 성장, 퀘스트, 발명, 기술 발전을 하나로 잇는 게임의 기반 구조의 일부가 될 수 있다.',
-            },
-            {
-              type: 'p',
-              text: '또한 지식 그래프와 학습 평가, 적응형 학습 시스템을 결합해 플레이어와 Animal Agent 모두에게 개인화된 학습 경험을 제공하는 방법도 탐구하고 있다.',
-            },
-          ],
-        },
-        {
-          id: 'emergent-quests',
-          number: 4,
-          title: 'AI-Generated Quests와 창발적 학습',
-          blocks: [
-            {
-              type: 'p',
-              text: '우리는 특히 AI로 퀘스트와 중간 목표를 생성하는 데 관심이 있다.',
-            },
-            {
-              type: 'p',
-              text: '모든 경로를 게임 디자이너가 미리 정해 두는 대신, Animal Agent가 무엇을 배웠는지, 아직 무엇을 배워야 하는지, 무엇을 만들어낼 수 있는지, 그리고 주변 세계에서 무슨 일이 일어나고 있는지에 따라 AI가 새로운 퀘스트를 만드는 방식을 탐구하고 싶다.',
-            },
-            {
-              type: 'p',
-              text: '새로운 문제는 요원이 아직 갖지 못한 지식을 요구할 수 있다. 그 문제를 해결하려면 플레이어에게 배우거나, 다른 요원과 지식을 교환하거나, 기존의 여러 기술을 조합해 새로운 것을 만들어야 할 수도 있다.',
-            },
-            {
-              type: 'p',
-              text: '여기서 우리가 특히 관심 갖는 질문이 생긴다.',
-            },
-            {
-              type: 'p',
-              text: '서로 다른 지식이 배우고 가르쳐지고, 서로 다른 중간 목표가 추구되며, Animal Agent들이 우리가 명시적으로 설계하지 않은 방식으로 상호작용하기 시작하면 어떤 일이 일어나는가?',
-            },
-            {
-              type: 'p',
-              text: 'AIU는 이런 종류의 창발적 학습, 그리고 궁극적으로는 기술과 경제, 문명의 창발을 연구하는 실험 공간이 될 수 있다.',
-            },
-          ],
-        },
-        {
-          id: 'workflow',
-          number: 5,
-          title: 'Workflow — 제작 시간을 줄이는 도구',
-          blocks: [
-            {
-              type: 'p',
-              text: 'Generative AI는 반복적이고 시간이 많이 드는 게임 제작 과정을 줄이는 데 적극적으로 활용한다.',
+              text: '그래서 우리는 프로그래밍과 에셋 제작부터 테스트와 디버깅에 이르기까지, 생성형 AI와 자동화가 게임 개발에 필요한 시간과 자원을 어떻게 줄일 수 있는지 탐구하고 있다.',
             },
             {
               type: 'topic',
-              title: '3D Assets',
+              title: '프로그래밍과 개발',
               blocks: [
                 {
                   type: 'p',
-                  text: '캐릭터 원화를 기반으로 3D 에셋을 만들 때 Mesh 생성, Rigging 등 과거에는 Blender에서 많은 시간이 필요했던 작업에 AI 기반 도구를 적극 활용할 예정이다.',
+                  text: '우리는 AI 코딩 에이전트와 모델 컨텍스트 프로토콜(MCP)을 활용해 AI를 게임 엔진 및 기타 개발 도구와 연결하고, 반복 작업을 자동화하며, 아이디어에서 플레이 가능한 프로토타입까지 걸리는 시간을 단축하는 실험을 하고 있다.',
                 },
+              ],
+            },
+            {
+              type: 'topic',
+              title: '3D 에셋',
+              blocks: [
                 {
                   type: 'p',
-                  text: '다만 캐릭터의 원화 자체는 AI가 아니라 우리가 손으로 직접 그린다.',
-                },
-                {
-                  type: 'p',
-                  text: '계속 강조해왔듯이, 우리는 이야기와 캐릭터, 원화처럼 작품의 최초 방향을 결정하는 근원적인 창작은 가능한 한 사람이 직접 만드는 것을 선호한다. 이것들이 AIU의 고유한 창작 방향을 결정하기 때문이다.',
+                  text: '우리가 직접 디자인한 캐릭터를 3D 에셋으로 만들 때, 기존에는 블렌더(Blender) 같은 도구에서 상당한 수작업이 필요했던 메시 생성, 리깅, 애니메이션 같은 과정에 AI 보조 도구를 활용할 계획이다.',
                 },
               ],
             },
@@ -690,43 +457,467 @@ const ko: Copy = {
               blocks: [
                 {
                   type: 'musicLink',
-                  linkText: '동물지능의 음악',
-                  text: '은 현재 DJ 닥스훈트가 담당하고 있으며, 초기 실험은 주로 EDM을 중심으로 진행하고 있다.',
+                  linkText: 'AIU의 음악',
+                  text: '은 현재 DJ Dachshund가 제작하고 있으며, 초기 실험은 주로 EDM을 중심으로 이루어지고 있다.',
                 },
                 {
                   type: 'p',
-                  text: '앞으로는 Pop을 비롯한 다양한 장르로 확장하여, 각 요원의 성격과 이야기, 그리고 AIU 세계 안에서의 위치를 반영한 음악을 제공할 예정이다.',
+                  text: '시간이 지나면서 팝과 다른 장르로도 확장해, 각 애니멀 에이전트에게 그들의 성격과 이야기, AIU 세계 속 위치를 반영하는 음악을 선사할 계획이다.',
+                },
+              ],
+            },
+            {
+              type: 'topic',
+              title: '자동화된 플레이테스트와 품질 보증',
+              blocks: [
+                {
+                  type: 'p',
+                  text: '우리가 특히 관심을 두고 있는 또 다른 분야는 자동화된 플레이테스트다.',
+                },
+                {
+                  type: 'p',
+                  text: '애니멀 에이전트는 훈련을 끝까지 마칠 수 있을까? 플레이어가 아이템을 만드는 데 필요한 지식을 배우지 않고도 그 아이템을 얻을 수 있을까? 특정 기술의 조합이 애니멀 문명의 경제 전체를 무너뜨릴 수 있을까?',
+                },
+                {
+                  type: 'p',
+                  text: '우리는 AI 에이전트와 시뮬레이션이 개발 전 과정에서 이런 문제를 찾아내는 데 어떻게 도움이 될 수 있는지 탐구하고 있다.',
                 },
               ],
             },
           ],
         },
-      ],
-    },
-    {
-      id: 'what-ultimately-build',
-      title: '우리가 궁극적으로 만들고 싶은 것은 무엇인가',
-      blocks: [
-        { type: 'p', text: 'AI를 사용하는 게임을 만드는 것이 우리의 목표는 아니다.' },
         {
-          type: 'p',
-          text: '우리는 지식의 습득과 활용, 교환을 통해 가상세계가 어떻게 발전할 수 있는지 탐구하고 싶다.',
+          id: 'in-game-ai',
+          number: 2,
+          title: '게임 속 AI 시스템',
+          blocks: [
+            {
+              type: 'lead',
+              text: '세계가 스스로 진화하도록 내버려 두면 무슨 일이 일어날까?',
+            },
+            {
+              type: 'p',
+              text: 'AIU 게임에는 분명한 장기 목표가 있다. 애니멀 에이전트들은 결국 자신들의 세계를 구해야 하며, 월드 카운트다운 시계(World Countdown Clock)가 세계의 종말까지 남은 시간을 알려 준다.',
+            },
+            {
+              type: 'p',
+              text: '하지만 우리는 그 목표에 이르는 모든 길을 미리 정해 두고 싶지 않다.',
+            },
+            {
+              type: 'p',
+              text: '애니멀 에이전트들이 서로 다른 지식을 습득하고, 서로 다른 결정을 내리고, 서로 다른 기술을 발전시키고, 서로 상호작용할 때 무슨 일이 일어나는지 지켜보고 싶다.',
+            },
+            {
+              type: 'topic',
+              title: '캐릭터 AI',
+              blocks: [
+                {
+                  type: 'p',
+                  text: '우리는 언어 모델, 지속적인 기억, 의사결정 시스템을 통해 애니멀 에이전트가 대화를 나누고, 과거의 경험을 기억하고, 관계를 맺고, 각자의 상황에 따라 결정을 내릴 수 있도록 하는 방법을 탐구하고 있다.',
+                },
+                {
+                  type: 'p',
+                  text: '같은 종의 애니멀 에이전트 둘이라도, 무엇을 배웠고 누구를 만났으며 어떤 경험을 했는지에 따라 결국 서로 매우 다른 존재가 될 수 있다.',
+                },
+              ],
+            },
+            {
+              type: 'topic',
+              title: '레벨 AI와 절차적 콘텐츠 생성',
+              blocks: [
+                {
+                  type: 'p',
+                  text: '우리는 특히 AI를 레벨 디자인 및 절차적 콘텐츠 생성(PCG)과 연결하는 데 관심이 있다.',
+                },
+                {
+                  type: 'p',
+                  text: '플레이어가 만나는 환경과 도전, 기회가 세계 구성원들의 지식과 기술, 결정과 함께 진화하기를 바란다.',
+                },
+              ],
+            },
+            {
+              type: 'topic',
+              title: '애니멀 문명 시뮬레이션',
+              blocks: [
+                {
+                  type: 'p',
+                  text: '수천 명의 애니멀 에이전트가 서로에게서 배우고, 자원을 교환하고, 경쟁하고, 협력하고, 기술을 발전시키기 시작하면 어떤 일이 일어날까?',
+                },
+                {
+                  type: 'p',
+                  text: '이런 질문을 탐구하기 위해 우리는 에이전트 기반 모델링(ABM), 멀티 에이전트 강화학습(MARL), 그리고 월드 모델(World Models)의 최근 발전에 관심을 두고 있다.',
+                },
+              ],
+            },
+          ],
         },
         {
-          type: 'p',
-          text: '또한 그런 세계가 사람들이 게임을 즐기는 것을 넘어 배우고, 가르치고, 창작하며, 시간이 지날수록 계속 성장하는 무언가에 기여하는 공간이 될 수 있는지도 알아보고 싶다.',
+          id: 'learning-assessment-personalization',
+          number: 3,
+          title: 'AI 기반 학습, 평가, 개인화',
+          blocks: [
+            {
+              type: 'topic',
+              title: '인간 지식 지도화하기',
+              blocks: [
+                { type: 'p', text: '인간의 지식은 깊이 서로 연결되어 있다.' },
+                {
+                  type: 'p',
+                  text: '미적분을 이해하려면 앞선 수학 개념에 익숙해야 한다. 다리를 놓으려면 기하학, 역학, 재료에 대한 지식이 필요하다. 문명을 일구려면 수많은 학문이 서로 맞물려야 한다.',
+                },
+                {
+                  type: 'p',
+                  text: '우리는 지식 그래프가 이런 관계를 어떻게 표현할 수 있는지, 그리고 이를 개별 플레이어와 애니멀 에이전트의 학습 이력과 어떻게 연결할 수 있는지 탐구하고 있다.',
+                },
+                {
+                  type: 'p',
+                  text: '우리의 장기 목표는 수학, 자연과학, 공학, 컴퓨터 과학, 경제학, 역사, 철학을 비롯한 인간 지식의 여러 분야를 아우르는, 계속 확장되는 지식 그래프를 만드는 것이다.',
+                },
+                {
+                  type: 'p',
+                  text: '또한 기하학적 딥러닝(Geometric Deep Learning)을 포함한 그래프 기반 학습 방법이 학습 패턴과 개념 간의 관계를 분석하는 데 어떻게 도움이 될 수 있는지에도 관심이 있다.',
+                },
+                {
+                  type: 'p',
+                  text: 'AIU 안에서 플레이어가 자신이 무엇을 배웠는지, 서로 다른 개념이 어떻게 연결되어 있는지, 자신의 지식으로 무엇을 만들 수 있는지, 그리고 아직 무엇을 더 배워야 하는지를 시각화해서 볼 수 있기를 바란다.',
+                },
+              ],
+            },
+            {
+              type: 'topic',
+              title: '학습 평가와 개인화',
+              blocks: [
+                {
+                  type: 'p',
+                  text: '두 플레이어가 같은 답에 도달하더라도 이해의 깊이는 매우 다를 수 있다. 한 명은 공식을 외웠을 뿐이고, 다른 한 명은 그 공식이 어떻게, 왜 성립하는지 이해하고 있을 수 있다.',
+                },
+                { type: 'lead', text: 'AI는 이 둘을 어떻게 구별할 수 있을까?' },
+                {
+                  type: 'p',
+                  text: '우리는 대화, 설명, 후속 질문, 실제 문제 해결을 통해 플레이어의 이해도를 평가하는 방법을 탐구하고 있다.',
+                },
+                {
+                  type: 'p',
+                  text: '특히 AI 기반 평가, 지식 추적(knowledge tracing), 지식 그래프, 적응형 학습 시스템을 결합해 개인에게 맞춘 피드백과 학습 경험을 제공하는 데 관심이 있다.',
+                },
+              ],
+            },
+            {
+              type: 'p',
+              text: '결국 우리가 애니멀 인텔리전스를 시작한 이유 중 하나는, AI 시대에 미래 세대가 무엇을 배워야 하는지, 그리고 어떻게 배울 수 있는지 탐구하기 위해서였다.',
+            },
+            {
+              type: 'p',
+              text: '그리고 우리는 늘 한 가지 가능성이 궁금했다.',
+            },
+            {
+              type: 'lead',
+              text: '인간이 배우는 가장 좋은 방법 중 하나가 동물 에이전트를 가르치는 것이라면 어떨까?',
+            },
+          ],
         },
-        {
-          type: 'p',
-          text: '이 비전이 정말 즐거운 게임이 될지, 의미 있는 교육 환경이 될지, 혹은 문명의 발전을 연구하는 유용한 플랫폼이 될지는 아직 열린 질문이다.',
-        },
-        { type: 'p', text: '그것이 우리가 알아내고 싶은 것이다.' },
       ],
     },
   ],
 }
 
-const translations = { en, ko }
+const ja: Copy = {
+  tocLabel: '目次',
+  sections: [
+    {
+      id: 'why-building-virtual-world',
+      title: 'なぜもうひとつの仮想世界をつくるのか? 私たちが最終的につくりたいものとは?',
+      blocks: [
+        {
+          type: 'p',
+          text: 'AIが進歩するにつれ、キャラクター、環境、物語、インタラクションに満ちた仮想世界をつくることは、飛躍的に容易になるだろう。しかし、より多くの世界をつくれるからといって、すべての世界が存在する価値を持つわけではない。',
+        },
+        {
+          type: 'p',
+          text: 'つくれる世界の数があふれるほどになれば、どの世界をつくる価値があるのかを選ぶことは、いっそう重要になる。いずれ私たちは、自分自身に問わなければならない。「なぜこれほどの資源を費やして、もうひとつの仮想世界をつくる必要があるのか?」と。',
+        },
+        {
+          type: 'p',
+          text: '私たちはアニマル・インテリジェンス・ユニバース(AIU)を通じて、別の可能性を探りたい。それは、単なる娯楽や現実逃避の場ではなく、人々が学び、教え、実験し、ありうる未来について考えることのできる仮想世界である。',
+        },
+        {
+          type: 'p',
+          text: '知識の獲得、活用、交換を通じて、仮想世界がどのように発展しうるのかを探究したい。',
+        },
+      ],
+    },
+    {
+      id: 'what-building-first',
+      title: '私たちが最初につくっているものは?',
+      subtitle: '最初のループ',
+      blocks: [
+        {
+          type: 'p',
+          text: '私たちの長期的な夢は、AIUを大規模な仮想世界へと発展させ、最終的にはその世界のために設計された専用エンジンをつくることだ。',
+        },
+        {
+          type: 'p',
+          text: 'しかし、まだ非常に初期の段階にある。今は、プレイヤーがアニマル・エージェントと会話し、彼らに教え、知識と能力の成長を助ける、小さなプロトタイプの開発に集中している。',
+        },
+        {
+          type: 'loop',
+          text: '学ぶ → エージェントに教える → 理解度を評価 → 知識を可視化 → 知識を活用 → アイテムを発明 → 新たな問題を発見',
+        },
+        {
+          type: 'p',
+          text: 'しかし、これはまだ始まりにすぎない。エージェントが獲得した知識で何ができるのかも探りたい。たとえば、アニマル・エージェントが力、トルク、てこの原理を学んだなら、その知識を使って新しい道具を設計できるだろうか。知識と素材の組み合わせによって、異なる発明が生まれるだろうか。',
+        },
+        {
+          type: 'p',
+          text: 'キャラクターのレベルが上がるたびに、あらかじめ決められたアイテムが解放されるのではなく、仮想世界のルールの中で、知識そのものがエージェントの設計し、生み出せるものを決める。そんな仕組みを探りたい。',
+        },
+      ],
+    },
+    {
+      id: 'from-learning-to-civilization',
+      title: '私たちはどこへ向かうのか? 個人の学びから文明へ',
+      blocks: [
+        {
+          type: 'p',
+          text: 'このシンプルなゲームループを、1体のアニマル・エージェントを超えて広げたら、何が起こるだろうか。',
+        },
+        {
+          type: 'p',
+          text: '何千ものアニマル・エージェントが、それぞれ異なる知識を獲得していく世界を想像してみてほしい。数学が得意になるエージェントもいれば、工学、農業、自然界の理解に長けていくエージェントもいるだろう。',
+        },
+        {
+          type: 'p',
+          text: '互いに関わり合う中で、知識を交換し、協力し、異なる活動に特化し、誰ひとり単独ではつくれなかったものを生み出すようになるかもしれない。',
+        },
+        {
+          type: 'p',
+          text: '共同体ごとに、持っている知識や暮らす環境に応じて、異なる技術、経済システム、社会の組織の仕方が発展していくかもしれない。',
+        },
+        {
+          type: 'p',
+          text: 'ここで、ナレッジグラフ、エージェントベースモデリング(ABM)、マルチエージェントシステム、経済学、人工知能という私たちの関心が、ひとつに交わる。',
+        },
+      ],
+    },
+    {
+      id: 'what-working-on-now',
+      title: '私たちの研究分野は?',
+      blocks: [
+        {
+          type: 'p',
+          text: 'アニマル・インテリジェンス・ユニバース(AIU)のゲーム開発において、私たちはAIが役割を果たしうる3つの主要な分野を探究している。',
+        },
+        {
+          type: 'p',
+          text: '1つ目は、AIがゲームづくりをどう助けられるか。2つ目は、住人たちの行動によって進化する世界をつくるうえで、AIがどう役立つか。3つ目は、私たちの研究で最も重要かもしれない分野で、AIが、自分たちが何を知り、何を学び、これから何を学ぶ必要があるのかを理解する助けになれるか、ということだ。',
+        },
+      ],
+      children: [
+        {
+          id: 'ai-assisted-development',
+          number: 1,
+          title: 'AI支援によるゲーム開発',
+          blocks: [
+            { type: 'lead', text: '小さなチームが、どうすれば大きな世界をつくれるのか?' },
+            {
+              type: 'p',
+              text: 'AIUは、私たちのような小さな創作チームにとって野心的なプロジェクトだ。',
+            },
+            {
+              type: 'p',
+              text: 'そこで私たちは、プログラミングやアセット制作からテスト、デバッグに至るまで、生成AIと自動化がゲーム開発に必要な時間とリソースをどれだけ減らせるかを探っている。',
+            },
+            {
+              type: 'topic',
+              title: 'プログラミングと開発',
+              blocks: [
+                {
+                  type: 'p',
+                  text: 'AIコーディングエージェントとモデルコンテキストプロトコル(MCP)を使い、AIをゲームエンジンやその他の開発ツールにつなぎ、反復作業を自動化し、アイデアから遊べるプロトタイプまでの時間を短縮する実験をしている。',
+                },
+              ],
+            },
+            {
+              type: 'topic',
+              title: '3Dアセット',
+              blocks: [
+                {
+                  type: 'p',
+                  text: '私たちのオリジナルのキャラクターデザインを3Dアセットにする際、従来はBlenderなどのツールで多くの手作業が必要だったメッシュ生成、リギング、アニメーションといった工程に、AI支援ツールを活用する予定だ。',
+                },
+              ],
+            },
+            {
+              type: 'topic',
+              title: 'サウンドと音楽',
+              blocks: [
+                {
+                  type: 'musicLink',
+                  linkText: 'AIUの音楽',
+                  text: 'は現在DJ Dachshundが制作しており、初期の実験は主にEDMを中心に行っている。',
+                },
+                {
+                  type: 'p',
+                  text: '今後はポップスなど他のジャンルにも広げ、一体一体のアニマル・エージェントに、その性格や物語、AIUの世界での立ち位置を映した音楽を届けていく予定だ。',
+                },
+              ],
+            },
+            {
+              type: 'topic',
+              title: '自動プレイテストと品質保証',
+              blocks: [
+                {
+                  type: 'p',
+                  text: '私たちが特に関心を寄せているもうひとつの分野が、自動プレイテストだ。',
+                },
+                {
+                  type: 'p',
+                  text: 'アニマル・エージェントは訓練を最後までやり遂げられるか。プレイヤーは、アイテムの制作に必要な知識を学ばないまま、それを入手できてしまわないか。ある技術の組み合わせが、アニマル文明の経済全体を混乱させないか。',
+                },
+                {
+                  type: 'p',
+                  text: 'AIエージェントとシミュレーションが、開発の全過程でこうした問題を見つけるのにどう役立つかを探っている。',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'in-game-ai',
+          number: 2,
+          title: 'ゲーム内AIシステム',
+          blocks: [
+            {
+              type: 'lead',
+              text: '世界が自ら進化するに任せたら、何が起こるのか?',
+            },
+            {
+              type: 'p',
+              text: 'AIUのゲームには、明確な長期目標がある。アニマル・エージェントたちは最終的に自分たちの世界を救わなければならず、ワールド・カウントダウン・クロック(World Countdown Clock)が世界の終わりまでの残り時間を刻んでいる。',
+            },
+            {
+              type: 'p',
+              text: 'しかし私たちは、その目標へ至るすべての道筋をあらかじめ決めておきたくはない。',
+            },
+            {
+              type: 'p',
+              text: 'アニマル・エージェントが異なる知識を獲得し、異なる決断を下し、異なる技術を発展させ、互いに関わり合うと何が起こるのかを見てみたい。',
+            },
+            {
+              type: 'topic',
+              title: 'キャラクターAI',
+              blocks: [
+                {
+                  type: 'p',
+                  text: '言語モデル、永続的な記憶、意思決定システムによって、アニマル・エージェントが会話を交わし、過去の経験を覚え、関係を築き、それぞれの状況に応じて決断できるようにする方法を探っている。',
+                },
+                {
+                  type: 'p',
+                  text: '同じ種のアニマル・エージェントであっても、何を学び、誰と出会い、どんな経験をしたかによって、やがてまったく異なる存在になりうる。',
+                },
+              ],
+            },
+            {
+              type: 'topic',
+              title: 'レベルAIと手続き型コンテンツ生成',
+              blocks: [
+                {
+                  type: 'p',
+                  text: '私たちは特に、AIをレベルデザインおよび手続き型コンテンツ生成(PCG)と結びつけることに関心がある。',
+                },
+                {
+                  type: 'p',
+                  text: 'プレイヤーが出会う環境、課題、機会が、世界の住人たちの知識、技術、決断とともに進化していくようにしたい。',
+                },
+              ],
+            },
+            {
+              type: 'topic',
+              title: 'アニマル文明のシミュレーション',
+              blocks: [
+                {
+                  type: 'p',
+                  text: '何千ものアニマル・エージェントが互いに学び合い、資源を交換し、競い、協力し、技術を発展させ始めたら、何が起こるだろうか。',
+                },
+                {
+                  type: 'p',
+                  text: 'こうした問いを探るため、エージェントベースモデリング(ABM)、マルチエージェント強化学習(MARL)、そしてワールドモデル(World Models)の最近の進展に関心を寄せている。',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'learning-assessment-personalization',
+          number: 3,
+          title: 'AI駆動の学習・評価・パーソナライゼーション',
+          blocks: [
+            {
+              type: 'topic',
+              title: '人類の知識をマッピングする',
+              blocks: [
+                { type: 'p', text: '人類の知識は、深く相互に結びついている。' },
+                {
+                  type: 'p',
+                  text: '微積分を理解するには、それ以前の数学の概念に親しんでいる必要がある。橋を架けるには、幾何学、力学、材料の知識が欠かせない。文明を築くには、数えきれないほどの学問分野が関わり合わなければならない。',
+                },
+                {
+                  type: 'p',
+                  text: 'ナレッジグラフがこうした関係をどう表現できるか、またそれを個々のプレイヤーやアニマル・エージェントの学習履歴とどう結びつけられるかを探っている。',
+                },
+                {
+                  type: 'p',
+                  text: '長期的な目標は、数学、自然科学、工学、コンピュータサイエンス、経済学、歴史、哲学など、人類の知識のさまざまな分野をカバーする、拡張し続けるナレッジグラフをつくることだ。',
+                },
+                {
+                  type: 'p',
+                  text: '幾何学的深層学習(Geometric Deep Learning)をはじめとするグラフベースの学習手法が、学習パターンや概念間の関係の分析にどう役立つかにも関心がある。',
+                },
+                {
+                  type: 'p',
+                  text: 'AIUの中で、プレイヤーが自分が何を学んだのか、さまざまな概念がどうつながっているのか、自分の知識で何をつくれるのか、そしてまだ何を学ぶ必要があるのかを、可視化して見られるようにしたい。',
+                },
+              ],
+            },
+            {
+              type: 'topic',
+              title: '学習評価とパーソナライゼーション',
+              blocks: [
+                {
+                  type: 'p',
+                  text: '2人のプレイヤーが同じ答えにたどり着いても、理解の深さはまったく違うことがある。一方は公式を暗記しただけで、もう一方はその公式がなぜ、どのように成り立つのかを理解しているかもしれない。',
+                },
+                { type: 'lead', text: 'AIは、この2人をどう見分けられるのか?' },
+                {
+                  type: 'p',
+                  text: '会話、説明、追加の質問、実践的な問題解決を通じて、プレイヤーの理解度を評価する方法を探っている。',
+                },
+                {
+                  type: 'p',
+                  text: '特に、AIによる評価、知識トレーシング(knowledge tracing)、ナレッジグラフ、適応型学習システムを組み合わせ、一人ひとりに合ったフィードバックと学習体験を提供することに関心がある。',
+                },
+              ],
+            },
+            {
+              type: 'p',
+              text: '結局のところ、私たちがアニマル・インテリジェンスを始めた理由のひとつは、AI時代に未来の世代が何を学ぶべきか、そしてどのように学べるのかを探ることだった。',
+            },
+            {
+              type: 'p',
+              text: 'そして私たちは、ある可能性について、ずっと気になっていた。',
+            },
+            {
+              type: 'lead',
+              text: '人間にとって最良の学び方のひとつが、動物のエージェントに教えることだとしたら?',
+            },
+          ],
+        },
+      ],
+    },
+  ],
+}
+
+const translations: Record<Language, Copy> = { en, ko, ja }
 
 type TocItem = { id: string; label: string; level: 1 | 2 }
 
@@ -740,8 +931,6 @@ const buildToc = (sections: Section[]): TocItem[] =>
     })),
   ])
 
-const TOC_IDS = buildToc(en.sections).map((item) => item.id)
-
 function Blocks({ blocks }: { blocks: Block[] }) {
   return (
     <>
@@ -749,6 +938,12 @@ function Blocks({ blocks }: { blocks: Block[] }) {
         switch (block.type) {
           case 'p':
             return <p key={index}>{block.text}</p>
+          case 'lead':
+            return (
+              <p key={index} className="techpost-lead">
+                {block.text}
+              </p>
+            )
           case 'loop':
             return (
               <p key={index} className="techpost-loop">
@@ -789,12 +984,14 @@ function Blocks({ blocks }: { blocks: Block[] }) {
 
 export default function TechPostPage() {
   const { language } = useLanguage()
-  const t = translations[language === 'ja' ? 'ko' : language]
+  const copyKey = language
+  const t = translations[copyKey]
   const toc = buildToc(t.sections)
-  const [activeId, setActiveId] = useState<string>(TOC_IDS[0])
+  const [activeId, setActiveId] = useState<string>(en.sections[0].id)
 
   useEffect(() => {
-    const elements = TOC_IDS.map((id) => document.getElementById(id)).filter(
+    const ids = buildToc(translations[copyKey].sections).map((item) => item.id)
+    const elements = ids.map((id) => document.getElementById(id)).filter(
       (el): el is HTMLElement => Boolean(el)
     )
     if (elements.length === 0) return
@@ -816,7 +1013,7 @@ export default function TechPostPage() {
 
     elements.forEach((el) => observer.observe(el))
     return () => observer.disconnect()
-  }, [language])
+  }, [copyKey])
 
   const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
     event.preventDefault()
@@ -859,6 +1056,9 @@ export default function TechPostPage() {
                 className="about-section notes-article-section"
               >
                 <h2>{section.title}</h2>
+                {section.subtitle && (
+                  <p className="techpost-section-label">{section.subtitle}</p>
+                )}
                 <Blocks blocks={section.blocks} />
                 {section.children?.map((child) => (
                   <div key={child.id} id={child.id} className="notes-subsection">

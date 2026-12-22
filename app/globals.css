@@ -2396,7 +2396,8 @@ html:is(.site-en, .site-ko) .hero-text p.hero-status {
     color: #555;
 }
 
-.techpost-loop {
+.techpost-loop,
+.techpost-lead {
     font-weight: 600;
     color: #111 !important;
 }
