@@ -103,49 +103,56 @@ We are a small studio with a big dream: to create fables for the 21st century—
 
   const t = translations[language]
 
-  const willProfileUrl = 'https://willshin.student-b.com'
+  const willProfileUrl = 'https://willshin.student-b.com/will'
+  const aliceProfileUrl = 'https://willshin.student-b.com/alice'
 
-  // Open Will's profile site in a small popup window (falls back to a new tab if blocked).
-  const openWillProfile = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  // Open a profile page in a small popup window (falls back to a new tab if blocked).
+  const openProfile = (url: string, windowName: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault()
     const width = 560
     const height = 760
     const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - width) / 2))
     const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - height) / 2))
     const popup = window.open(
-      willProfileUrl,
-      'willshin-profile',
+      url,
+      windowName,
       `popup=yes,width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes`
     )
     if (popup) {
       popup.opener = null
       popup.focus()
     } else {
-      window.open(willProfileUrl, '_blank', 'noopener,noreferrer')
+      window.open(url, '_blank', 'noopener,noreferrer')
     }
   }
 
-  // In the English Tech Lab text, the paragraph starting with "Will" links to his site.
-  const renderTechLabParagraph = (paragraph: string) => {
+  // In the English staff text, a paragraph starting with the person's first name links to their profile.
+  const renderProfileParagraph = (paragraph: string, name: string, url: string, windowName: string) => {
     const text = paragraph.trim()
-    if (language === 'en' && text.startsWith('Will ')) {
+    if (language === 'en' && text.startsWith(`${name} `)) {
       return (
         <>
           <a
-            href={willProfileUrl}
+            href={url}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={openWillProfile}
+            onClick={openProfile(url, windowName)}
             style={{ color: '#4a90e2', textDecoration: 'underline', cursor: 'pointer' }}
           >
-            Will
+            {name}
           </a>
-          {text.slice('Will'.length)}
+          {text.slice(name.length)}
         </>
       )
     }
     return text
   }
+
+  const renderTechLabParagraph = (paragraph: string) =>
+    renderProfileParagraph(paragraph, 'Will', willProfileUrl, 'willshin-profile')
+
+  const renderCeoParagraph = (paragraph: string) =>
+    renderProfileParagraph(paragraph, 'Alice', aliceProfileUrl, 'aliceshin-profile')
 
   const whatWeMakeSection = (
     <div className="about-section what-we-make">
@@ -189,7 +196,7 @@ We are a small studio with a big dream: to create fables for the 21st century—
         <h3>{t.ceoTitle}</h3>
         {t.ceoDesc.split('\n\n').map(
           (paragraph, index) =>
-            paragraph.trim() && <p key={index}>{paragraph.trim()}</p>
+            paragraph.trim() && <p key={index}>{renderCeoParagraph(paragraph)}</p>
         )}
         <p className="staff-contact-email">artdirector [at] student-b.com</p>
       </div>

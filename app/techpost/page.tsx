@@ -83,7 +83,8 @@ const en: Copy = {
     },
     {
       id: 'from-learning-to-civilization',
-      title: 'Where Are We Heading? From Individual Learning to Civilization',
+      title: 'Where Are We Heading?',
+      subtitle: 'From Individual Learning to Civilization',
       blocks: [
         {
           type: 'p',
@@ -103,7 +104,7 @@ const en: Copy = {
         },
         {
           type: 'p',
-          text: 'This is where our interests in knowledge graphs, agent-based modeling (ABM), multi-agent systems, economics, and artificial intelligence come together.',
+          text: 'This is where our interests in knowledge graphs, multi-agent systems, and artificial intelligence come together.',
         },
       ],
     },
@@ -379,7 +380,8 @@ const ko: Copy = {
     },
     {
       id: 'from-learning-to-civilization',
-      title: '우리는 어디로 가고 있는가? 개인의 학습에서 문명으로',
+      title: '우리는 어디로 가고 있는가?',
+      subtitle: '개인의 학습에서 문명으로',
       blocks: [
         {
           type: 'p',
@@ -399,7 +401,7 @@ const ko: Copy = {
         },
         {
           type: 'p',
-          text: '바로 이곳에서 지식 그래프, 에이전트 기반 모델링(ABM), 멀티 에이전트 시스템, 경제학, 인공지능에 대한 우리의 관심이 하나로 만난다.',
+          text: '바로 이곳에서 지식 그래프, 멀티 에이전트 시스템, 인공지능에 대한 우리의 관심이 하나로 만난다.',
         },
       ],
     },
@@ -675,7 +677,8 @@ const ja: Copy = {
     },
     {
       id: 'from-learning-to-civilization',
-      title: '私たちはどこへ向かうのか? 個人の学びから文明へ',
+      title: '私たちはどこへ向かうのか?',
+      subtitle: '個人の学びから文明へ',
       blocks: [
         {
           type: 'p',
@@ -695,7 +698,7 @@ const ja: Copy = {
         },
         {
           type: 'p',
-          text: 'ここで、ナレッジグラフ、エージェントベースモデリング(ABM)、マルチエージェントシステム、経済学、人工知能という私たちの関心が、ひとつに交わる。',
+          text: 'ここで、ナレッジグラフ、マルチエージェントシステム、人工知能という私たちの関心が、ひとつに交わる。',
         },
       ],
     },
