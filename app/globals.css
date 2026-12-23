@@ -4582,6 +4582,10 @@ html:is(.site-en, .site-ko) .pub-title {
     align-items: start;
 }
 
+.pub-grid--no-aside {
+    grid-template-columns: auto minmax(0, 1fr);
+}
+
 .pub-covers {
     display: flex;
     gap: 16px;
@@ -4667,10 +4671,14 @@ html:is(.site-en, .site-ko) .pub-headline {
 }
 
 .pub-body {
-    margin: 0;
+    margin: 0 0 1em;
     font-size: 15px;
     line-height: 1.8;
     color: #333;
+}
+
+.pub-body:last-child {
+    margin-bottom: 0;
 }
 
 .pub-aside {

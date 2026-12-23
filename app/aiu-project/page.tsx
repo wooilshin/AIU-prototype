@@ -105,6 +105,7 @@ We are a small studio with a big dream: to create fables for the 21st century—
 
   const willProfileUrl = 'https://willshin.student-b.com/will'
   const aliceProfileUrl = 'https://willshin.student-b.com/alice'
+  const josephProfileUrl = 'https://willshin.student-b.com/joseph'
 
   // Open a profile page in a small popup window (falls back to a new tab if blocked).
   const openProfile = (url: string, windowName: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -127,9 +128,17 @@ We are a small studio with a big dream: to create fables for the 21st century—
   }
 
   // In the English staff text, a paragraph starting with the person's first name links to their profile.
-  const renderProfileParagraph = (paragraph: string, name: string, url: string, windowName: string) => {
+  const profiles: [string, string, string][] = [
+    ['Will', willProfileUrl, 'willshin-profile'],
+    ['Alice', aliceProfileUrl, 'aliceshin-profile'],
+    ['Joseph', josephProfileUrl, 'josephchun-profile'],
+  ]
+
+  const renderProfileParagraph = (paragraph: string) => {
     const text = paragraph.trim()
-    if (language === 'en' && text.startsWith(`${name} `)) {
+    const match = language === 'en' && profiles.find(([name]) => text.startsWith(`${name} `))
+    if (match) {
+      const [name, url, windowName] = match
       return (
         <>
           <a
@@ -148,11 +157,6 @@ We are a small studio with a big dream: to create fables for the 21st century—
     return text
   }
 
-  const renderTechLabParagraph = (paragraph: string) =>
-    renderProfileParagraph(paragraph, 'Will', willProfileUrl, 'willshin-profile')
-
-  const renderCeoParagraph = (paragraph: string) =>
-    renderProfileParagraph(paragraph, 'Alice', aliceProfileUrl, 'aliceshin-profile')
 
   const whatWeMakeSection = (
     <div className="about-section what-we-make">
@@ -196,7 +200,7 @@ We are a small studio with a big dream: to create fables for the 21st century—
         <h3>{t.ceoTitle}</h3>
         {t.ceoDesc.split('\n\n').map(
           (paragraph, index) =>
-            paragraph.trim() && <p key={index}>{renderCeoParagraph(paragraph)}</p>
+            paragraph.trim() && <p key={index}>{renderProfileParagraph(paragraph)}</p>
         )}
         <p className="staff-contact-email">artdirector [at] student-b.com</p>
       </div>
@@ -205,7 +209,7 @@ We are a small studio with a big dream: to create fables for the 21st century—
         <h3>{t.techLabTitle}</h3>
         {t.techLabDesc.split('\n\n').map(
           (paragraph, index) =>
-            paragraph.trim() && <p key={index}>{renderTechLabParagraph(paragraph)}</p>
+            paragraph.trim() && <p key={index}>{renderProfileParagraph(paragraph)}</p>
         )}
         <p className="staff-contact-email">techlab [at] student-b.com</p>
       </div>

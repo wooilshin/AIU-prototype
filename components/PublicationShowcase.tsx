@@ -27,11 +27,37 @@ type Showcase = {
   body: Localized
   covers: Cover[]
   highlights: Highlight[]
-  quote: Localized
-  character: { image: string; alt: string }
+  quote?: Localized
+  character?: { image: string; alt: string }
 }
 
 const SHOWCASES: Showcase[] = [
+  {
+    id: 'animal-intelligence-story',
+    title: {
+      en: 'Animal Intelligence Story',
+      ko: '동물지능 스토리',
+      ja: 'Animal Intelligence Story',
+    },
+    headline: {
+      en: 'The Beginning of the Animal Intelligence Saga',
+      ko: '동물지능 사가의 시작',
+      ja: 'The Beginning of the Animal Intelligence Saga',
+    },
+    body: {
+      en: 'Birth of the Agent is the first installment in the Animal Intelligence saga, an epic tale of adventure, war among animal civilizations, and the enduring hope that life will always find a way.\n\nWritten for young adults, the novel tells the story of how the first generation of animal agents, known as the Magnificent Seven, came to be and how they rediscovered a long-forgotten pose.',
+      ko: '『Birth of the Agent』는 동물지능 사가의 첫 번째 작품이다. 모험과 동물 문명들 사이의 전쟁, 그리고 삶은 언제나 길을 찾는다는 꺼지지 않는 희망을 담은 대서사시다.\n\n청소년을 위해 쓴 이 소설은 매그니피센트 세븐이라 불리는 첫 세대 동물 요원들이 어떻게 탄생했는지, 그리고 그들이 오랫동안 잊혀 있던 자세를 어떻게 다시 발견했는지를 들려준다.',
+      ja: 'Birth of the Agent is the first installment in the Animal Intelligence saga, an epic tale of adventure, war among animal civilizations, and the enduring hope that life will always find a way.\n\nWritten for young adults, the novel tells the story of how the first generation of animal agents, known as the Magnificent Seven, came to be and how they rediscovered a long-forgotten pose.',
+    },
+    covers: [
+      {
+        image: '/images/books/birth-of-the-agents-cover.png',
+        alt: 'Animal Intelligence: Birth of The Agents',
+        link: 'https://www.amazon.com/Animal-Intelligence-Agents-Will-Shin-ebook/dp/B0HX5N95XX',
+      },
+    ],
+    highlights: [],
+  },
   {
     id: 'watching-them-humans',
     title: {
@@ -217,7 +243,7 @@ export default function PublicationShowcase() {
           <div className="container pub-container">
             <h2 className="pub-title">{item.title[language]}</h2>
 
-            <div className="pub-grid">
+            <div className={`pub-grid${item.highlights.length === 0 && !item.character ? ' pub-grid--no-aside' : ''}`}>
               <div className="pub-covers">
                 {item.covers.map((cover) => {
                   const note = language === 'en' && cover.link ? undefined : cover.note?.[language]
@@ -260,10 +286,16 @@ export default function PublicationShowcase() {
 
               <div className="pub-copy">
                 <h3 className="pub-headline">{item.headline[language]}</h3>
-                <p className="pub-body">{item.body[language]}</p>
+                {item.body[language].split('\n\n').map((paragraph) => (
+                  <p key={paragraph} className="pub-body">
+                    {paragraph}
+                  </p>
+                ))}
               </div>
 
+              {(item.highlights.length > 0 || item.character) && (
               <aside className="pub-aside">
+                {item.highlights.length > 0 && (
                 <ul className="pub-highlights">
                   {item.highlights.map((highlight, index) => {
                     const text = highlight.text[language]
@@ -300,17 +332,23 @@ export default function PublicationShowcase() {
                     )
                   })}
                 </ul>
+                )}
+                {item.character && (
                 <img
                   className={`pub-character${item.id === 'my-name-is-series' ? ' pub-character--dog' : ''}`}
                   src={item.character.image}
                   alt={item.character.alt}
                 />
+                )}
               </aside>
+              )}
             </div>
 
+            {item.quote && (
             <blockquote className="pub-quote">
               <p>{item.quote[language]}</p>
             </blockquote>
+            )}
           </div>
         </section>
       ))}
