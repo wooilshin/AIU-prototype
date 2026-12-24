@@ -2185,6 +2185,19 @@ html:is(.site-en, .site-ko) .hero-text p.hero-status {
     color: #111;
 }
 
+.notes-toc-journal {
+    margin-top: 28px;
+}
+
+.techpost-journal-list {
+    margin: 0 0 1em;
+    padding-left: 1.2em;
+}
+
+.techpost-journal-list li {
+    margin: 0 0 0.55em;
+}
+
 .notes-content {
     max-width: 42rem;
     min-width: 0;
@@ -2366,6 +2379,10 @@ html:is(.site-en, .site-ko) .hero-text p.hero-status {
     .notes-toc-nav a.is-active {
         border-left-color: transparent;
         color: #4a90e2;
+    }
+
+    .notes-toc-journal {
+        margin-top: 12px;
     }
 }
 

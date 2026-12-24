@@ -29,6 +29,48 @@ type Copy = {
   sections: Section[]
 }
 
+type JournalEntry = {
+  id: string
+  title: string
+  intro: string
+  parts: { title: string; items: string[]; note?: string }[]
+}
+
+const researchJournal: { label: string; entries: JournalEntry[] } = {
+  label: 'Research Journal',
+  entries: [
+    {
+      id: 'research-roadmap',
+      title: 'Research Roadmap',
+      intro: "I'd like to share a glimpse of our research roadmap.",
+      parts: [
+        {
+          title: 'Short Term: Knowledge-Driven Educational Games',
+          items: [
+            'Cost efficiency: Reduce the cost of conversational knowledge assessment through small language models, model optimization, and batch processing.',
+            'Engagement: Turn knowledge acquisition itself into enjoyable gameplay.',
+          ],
+        },
+        {
+          title: 'Medium Term: Knowledge and the Evolution of Civilization',
+          items: [
+            'How does knowledge accumulation and diffusion drive innovation?',
+            'How does individual knowledge translate into collective productive capacity?',
+          ],
+          note: 'Key research areas include agent-based modeling and world models.',
+        },
+        {
+          title: 'Long Term: Steering Civilization through Education',
+          items: [
+            'What should we teach?',
+            'What knowledge should be shared, and with whom?',
+          ],
+        },
+      ],
+    },
+  ],
+}
+
 const en: Copy = {
   tocLabel: 'Contents',
   sections: [
@@ -993,7 +1035,10 @@ export default function TechPostPage() {
   const [activeId, setActiveId] = useState<string>(en.sections[0].id)
 
   useEffect(() => {
-    const ids = buildToc(translations[copyKey].sections).map((item) => item.id)
+    const ids = [
+      ...buildToc(translations[copyKey].sections).map((item) => item.id),
+      ...(copyKey === 'en' ? researchJournal.entries.map((entry) => entry.id) : []),
+    ]
     const elements = ids.map((id) => document.getElementById(id)).filter(
       (el): el is HTMLElement => Boolean(el)
     )
@@ -1049,6 +1094,24 @@ export default function TechPostPage() {
                 ))}
               </ul>
             </nav>
+            {language === 'en' && (
+              <nav className="notes-toc-nav notes-toc-journal" aria-label={researchJournal.label}>
+                <p className="notes-toc-label">{researchJournal.label}</p>
+                <ul>
+                  {researchJournal.entries.map((entry) => (
+                    <li key={entry.id}>
+                      <a
+                        href={`#${entry.id}`}
+                        className={activeId === entry.id ? 'is-active' : undefined}
+                        onClick={(event) => handleTocClick(event, entry.id)}
+                      >
+                        {entry.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
           </aside>
 
           <div className="notes-content about-prose">
@@ -1071,6 +1134,30 @@ export default function TechPostPage() {
                 ))}
               </article>
             ))}
+            {language === 'en' &&
+              researchJournal.entries.map((entry) => (
+                <article
+                  key={entry.id}
+                  id={entry.id}
+                  className="about-section notes-article-section"
+                >
+                  <h2>{entry.title}</h2>
+                  <p>{entry.intro}</p>
+                  {entry.parts.map((part, index) => (
+                    <div key={part.title} className="notes-subsection">
+                      <h3>
+                        {index + 1}. {part.title}
+                      </h3>
+                      <ul className="techpost-journal-list">
+                        {part.items.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                      {part.note && <p>{part.note}</p>}
+                    </div>
+                  ))}
+                </article>
+              ))}
           </div>
         </div>
       </section>

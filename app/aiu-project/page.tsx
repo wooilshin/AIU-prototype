@@ -218,17 +218,16 @@ We are a small studio with a big dream: to create fables for the 21st century—
       <div className="staff-role">
         <h3>{t.bizTitle}</h3>
         <p>{t.bizDesc}</p>
-        <p className="staff-contact-email">
-          ipbusiness [at] student-b.com
-          <br />
-          sns [at] student-b.com
-        </p>
+        <p className="staff-contact-email">sns [at] student-b.com</p>
       </div>
       )}
 
       <div className="staff-role">
         <h3>{t.advisorTitle}</h3>
         <p>{t.advisorDesc}</p>
+        {language === 'en' && (
+          <p className="staff-contact-email">ipbusiness [at] student-b.com</p>
+        )}
       </div>
     </div>
   )
